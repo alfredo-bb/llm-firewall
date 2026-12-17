@@ -1,0 +1,8 @@
+# Default config. Copy one from examples/configs/ or set FIREWALL_CONFIG_PATH.
+packs: [universal, es, es_energy]
+
+default_action: mask
+policy:
+  IBAN: block
+  CREDIT_CARD: block
+  SECRET: block

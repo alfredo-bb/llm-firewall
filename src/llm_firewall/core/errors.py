@@ -11,3 +11,7 @@ class UpstreamError(FirewallError):
 
 class UpstreamTimeoutError(UpstreamError):
     """The LLM provider took too long."""
+
+
+class ConfigError(FirewallError):
+    """The firewall configuration is invalid. Raised at startup, never while serving."""

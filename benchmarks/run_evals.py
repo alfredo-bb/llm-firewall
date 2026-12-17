@@ -16,11 +16,13 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from benchmarks import generate_pii
 from benchmarks.dataset import InjectionCase, PiiCase, load_injection, load_pii
 from benchmarks.metrics import BinaryTally, PiiTally, percentile
-from llm_firewall.core.models import Entity
+from llm_firewall.config import FirewallConfig, build_pii_guard, load_config
 from llm_firewall.guards.injection import HeuristicInjectionGuard
 from llm_firewall.guards.pii import PiiGuard
+from llm_firewall.packs import builtin_packs
 
 ROOT = Path(__file__).parent.parent
 THRESHOLDS_PATH = Path(__file__).parent / "thresholds.toml"
@@ -31,6 +33,7 @@ START, END = "<!-- benchmark:start -->", "<!-- benchmark:end -->"
 @dataclass
 class Report:
     pii: PiiTally = field(default_factory=PiiTally)
+    by_pack: dict[str, PiiTally] = field(default_factory=dict)
     gaps: PiiTally = field(default_factory=PiiTally)
     injection: BinaryTally = field(default_factory=BinaryTally)
     pii_latency_ms: list[float] = field(default_factory=list)
@@ -53,6 +56,10 @@ class Report:
             "injection.latency_p50_ms": percentile(self.injection_latency_ms, 50),
             "injection.latency_p95_ms": percentile(self.injection_latency_ms, 95),
         }
+        for pack, tally in self.by_pack.items():
+            values[f"pii.pack.{pack}.recall"] = tally.total.recall
+            values[f"pii.pack.{pack}.precision"] = tally.total.precision
+            values[f"pii.pack.{pack}.leak_rate"] = tally.leak_rate
         for entity, counts in self.pii.by_entity.items():
             values[f"pii.precision.{entity}"] = counts.precision
             values[f"pii.recall.{entity}"] = counts.recall
@@ -62,8 +69,13 @@ class Report:
         return values
 
 
-async def evaluate_pii(cases: Sequence[PiiCase], report: Report, runs: int) -> None:
-    guard = PiiGuard()  # default policy: everything masked, nothing blocked
+def _pack_of(case: PiiCase) -> str:
+    return next((t.removeprefix("pack:") for t in case.tags if t.startswith("pack:")), "other")
+
+
+async def evaluate_pii(
+    cases: Sequence[PiiCase], guard: PiiGuard, report: Report, runs: int
+) -> None:
     for case in cases:
         verdict = None
         for _ in range(runs):
@@ -72,11 +84,12 @@ async def evaluate_pii(cases: Sequence[PiiCase], report: Report, runs: int) -> N
             report.pii_latency_ms.append((time.perf_counter() - started) * 1000)
         assert verdict is not None  # noqa: S101 - runs >= 1, checked in main()
 
-        tally = report.gaps if "gap" in case.tags else report.pii
-        leaks = tally.add(case.spans, verdict.findings)
         report.pii_cases += 1
         if "gap" in case.tags:
+            report.gaps.add(case.spans, verdict.findings)
             continue
+        leaks = report.pii.add(case.spans, verdict.findings)
+        report.by_pack.setdefault(_pack_of(case), PiiTally()).add(case.spans, verdict.findings)
         for span in leaks:
             report.errors.append(f"LEAK  {case.id} {span.entity}: {case.text!r}")
         if not case.spans and verdict.findings:
@@ -118,18 +131,31 @@ def render(report: Report) -> str:
         f"cases. Latency per guard call on {platform.machine()}, Python "
         f"{platform.python_version()}; see `benchmarks/`.",
         "",
-        "**Personal data (output guard)**",
+        "**Personal data (output guard), by pack**",
+        "",
+        "| Pack | Layer | Spans | Precision | Recall | Leaked |",
+        "|---|---|---:|---:|---:|---:|",
+    ]
+    packs = builtin_packs()
+    for name, tally in report.by_pack.items():
+        layer = packs[name].layer if name in packs else "custom"
+        counts = tally.total
+        lines.append(
+            f"| {name} | {layer} | {counts.tp + counts.fn} | {_pct(counts.precision)} "
+            f"| {_pct(counts.recall)} | {_pct(tally.leak_rate)} |"
+        )
+    lines += [
+        "",
+        "**By entity**",
         "",
         "| Entity | Spans | Precision | Recall |",
         "|---|---:|---:|---:|",
     ]
-    for entity in Entity:
-        counts = report.pii.by_entity.get(entity)
-        if counts:
-            spans = counts.tp + counts.fn
-            lines.append(
-                f"| {entity} | {spans} | {_pct(counts.precision)} | {_pct(counts.recall)} |"
-            )
+    for entity, counts in sorted(report.pii.by_entity.items()):
+        lines.append(
+            f"| {entity} | {counts.tp + counts.fn} | {_pct(counts.precision)} "
+            f"| {_pct(counts.recall)} |"
+        )
     total = report.pii.total
     lines += [
         f"| **All** | {total.tp + total.fn} | **{_pct(total.precision)}** "
@@ -196,24 +222,35 @@ def update_readme(markdown: str, path: Path = README_PATH) -> None:
     path.write_text(f"{before}{START}\n{markdown}\n{END}{after}", "utf-8")
 
 
-async def run(runs: int) -> Report:
+async def run(runs: int, config: FirewallConfig | None = None) -> Report:
     report = Report()
-    await evaluate_pii(load_pii(), report, runs)
+    if config is None:
+        everything = FirewallConfig(packs=list(builtin_packs()))
+        await evaluate_pii(load_pii(), build_pii_guard(everything), report, runs)
+    else:
+        # Cases from the config's own packs, generated on the fly: nothing to commit.
+        packs = [p for name, p in builtin_packs().items() if name in config.packs]
+        cases = [PiiCase.model_validate(c) for c in generate_pii.generate(packs)]
+        await evaluate_pii(cases, build_pii_guard(config), report, runs)
     await evaluate_injection(load_injection(), report, runs)
     return report
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--runs", type=int, default=20, help="timed calls per case (default 20)")
     parser.add_argument("--check", action="store_true", help="enforce thresholds.toml")
     parser.add_argument("--show-errors", action="store_true", help="list misses and false alarms")
     parser.add_argument("--update-readme", action="store_true", help="write the report to README")
+    parser.add_argument("--config", type=Path, help="benchmark this firewall YAML instead")
     args = parser.parse_args(argv)
     if args.runs < 1:
         parser.error("--runs must be at least 1")
+    if args.config and (args.check or args.update_readme):
+        parser.error("--config cannot be combined with --check or --update-readme")
 
-    report = asyncio.run(run(args.runs))
+    config = load_config(args.config) if args.config else None
+    report = asyncio.run(run(args.runs, config))
     markdown = render(report)
     print(markdown)
 

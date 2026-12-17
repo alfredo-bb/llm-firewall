@@ -1,9 +1,20 @@
 from collections.abc import Callable
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
-from llm_firewall.core.models import InputVerdict, Outcome, OutputVerdict, SecurityEvent, Source
+from llm_firewall.api.app import create_app
+from llm_firewall.config import FirewallConfig, Settings
+from llm_firewall.core.errors import ConfigError
+from llm_firewall.core.models import (
+    InputVerdict,
+    Outcome,
+    OutputVerdict,
+    PiiAction,
+    SecurityEvent,
+    Source,
+)
 from tests.conftest import SpyLLM, SpySink
 
 MakeClient = Callable[..., TestClient]
@@ -39,7 +50,7 @@ def test_clean_reply_passes(make_client: MakeClient) -> None:
 def test_pii_is_masked(make_client: MakeClient) -> None:
     response = ask(make_client(llm=SpyLLM(f"Su DNI es {DNI}")))
     assert response.json()["outcome"] == "masked"
-    assert response.json()["reply"] == "Su DNI es [DNI]"
+    assert response.json()["reply"] == "Su DNI es [ES_DNI]"
 
 
 def test_blocked_input_never_reaches_the_llm(make_client: MakeClient, sink: SpySink) -> None:
@@ -107,7 +118,7 @@ def test_health_needs_no_key(make_client: MakeClient) -> None:
 
 def test_events_contain_no_personal_data(make_client: MakeClient, sink: SpySink) -> None:
     ask(make_client(llm=SpyLLM(f"DNI {DNI}")), "dime el DNI de 612345678")
-    assert sink.events[0].entities == {"DNI": 1}
+    assert sink.events[0].entities == {"ES_DNI": 1}
     assert sink.events[0].client_id == "acme"
     assert DNI not in repr(sink.events)
     assert "612345678" not in repr(sink.events)
@@ -117,7 +128,7 @@ def test_requests_do_not_share_state(make_client: MakeClient, sink: SpySink) -> 
     client = make_client(llm=SpyLLM(f"DNI {DNI}"))
     ask(client)
     ask(client)
-    assert [e.entities for e in sink.events] == [{"DNI": 1}, {"DNI": 1}]
+    assert [e.entities for e in sink.events] == [{"ES_DNI": 1}, {"ES_DNI": 1}]
 
 
 def test_request_id_links_response_and_event(make_client: MakeClient, sink: SpySink) -> None:
@@ -135,3 +146,19 @@ def test_unsafe_request_id_is_replaced(make_client: MakeClient) -> None:
 def test_500_carries_the_request_id(make_client: MakeClient) -> None:
     response = ask(make_client(input_guard=BrokenGuard()))
     assert response.headers["X-Request-ID"] == response.json()["request_id"]
+
+
+def test_us_config_end_to_end(make_client: MakeClient) -> None:
+    config = FirewallConfig(packs=["universal", "us"], policy={"US_SSN": PiiAction.BLOCK})
+    client = make_client(config=config, llm=SpyLLM("Call (415) 555-0132"))
+    assert ask(client).json()["reply"] == "Call [PHONE]"
+    blocked = make_client(config=config, llm=SpyLLM("SSN 536-90-4399"))
+    assert ask(blocked).json()["outcome"] == "output_blocked"
+
+
+def test_bad_config_stops_the_app_from_starting(tmp_path: Path) -> None:
+    path = tmp_path / "firewall.yaml"
+    path.write_text("packs: [mars]\n")
+    settings = Settings(_env_file=None, api_key_hashes={"a": "0" * 64}, config_path=path)
+    with pytest.raises(ConfigError, match="unknown packs"):
+        create_app(settings)

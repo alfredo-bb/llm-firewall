@@ -2,16 +2,16 @@ import pytest
 
 from benchmarks.dataset import Span
 from benchmarks.metrics import BinaryTally, Counts, PiiTally, is_covered, percentile, ratio
-from llm_firewall.core.models import Entity, Finding
+from llm_firewall.core.models import EntityName, Finding
 
-DNI, PHONE = Entity.DNI, Entity.PHONE
+DNI, PHONE = "ES_DNI", "PHONE"
 
 
-def span(start: int, end: int, entity: Entity = DNI) -> Span:
+def span(start: int, end: int, entity: EntityName = DNI) -> Span:
     return Span(entity=entity, start=start, end=end)
 
 
-def found(start: int, end: int, entity: Entity = DNI) -> Finding:
+def found(start: int, end: int, entity: EntityName = DNI) -> Finding:
     return Finding(entity, start, end)
 
 

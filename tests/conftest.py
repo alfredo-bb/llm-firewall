@@ -6,7 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from llm_firewall.api.app import create_app
-from llm_firewall.config import Settings
+from llm_firewall.config import FirewallConfig, Settings
 from llm_firewall.core.models import SecurityEvent
 
 API_KEY = "test-key"
@@ -46,7 +46,9 @@ def make_client(sink: SpySink) -> Callable[..., TestClient]:
             _env_file=None,
             api_key_hashes={"acme": hashlib.sha256(API_KEY.encode()).hexdigest()},
         )
-        app = create_app(settings, **{"sink": sink, **overrides})
+        # An explicit config keeps the tests independent of whatever firewall.yaml says.
+        config = FirewallConfig(packs=["universal", "es", "es_energy"])
+        app = create_app(settings, **{"sink": sink, "config": config, **overrides})
         # Return the 500 response, as a real client would see it, instead of raising.
         return TestClient(app, raise_server_exceptions=False, headers={"X-API-Key": API_KEY})
 

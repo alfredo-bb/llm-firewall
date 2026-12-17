@@ -3,13 +3,16 @@
 ```text
 api/       HTTP: auth, request ids, error translation, JSON contract
   |
+config.py  settings from the environment, firewall YAML, guard assembly
+  |
 core/      the pipeline, domain types and ports (Protocols)
   ^
-guards/    injection and PII detection       implement the ports
-adapters/  LLM providers and event sinks     implement the ports
+guards/    injection guard, PII engine        implement the ports
+packs/     what to detect, by layer           universal -> country -> sector
+adapters/  LLM providers and event sinks      implement the ports
 ```
 
-`core` imports nothing from the other packages, nor from FastAPI. `api/app.py` is the composition root: the only module that picks concrete classes.
+`core` imports nothing from the other packages, nor from FastAPI. `api/app.py` is the composition root: the only module that picks concrete classes. The PII engine in `guards/pii.py` knows no entity: everything it looks for comes from packs and configuration.
 
 ## Decisions
 
@@ -35,7 +38,9 @@ A block returns `200` with `outcome: "input_blocked"`. The firewall did its job.
 
 ### 5. Checksums depend on how specific the pattern is
 
-Eight digits and a letter are common in business text, so DNI, NIE and CIF need a valid control character. `ES` plus 16 digits and 2 letters is almost certainly a CUPS, so it is masked even if the control letters are wrong. The same goes for IBAN.
+Eight digits and a letter are common in business text, so DNI, NIE and CIF need a valid control character. `ES` plus 16 digits and 2 letters is almost certainly a CUPS, so it is masked even if the control letters are wrong. The same goes for Spanish IBANs, while the universal IBAN detector, which accepts any country and so a much broader shape, requires the checksum.
+
+Separators follow the same logic: card numbers and Spanish phone numbers are only accepted in the groupings people actually write. Free separators matched the digits of UUIDs, US Social Security numbers and ZIP+4 codes. The pack contract test and the cross-pack benchmark found both problems.
 
 ### 6. Documents and tool results are untrusted input
 
@@ -50,6 +55,20 @@ Eight digits and a letter are common in business text, so DNI, NIE and CIF need 
 - **Known gaps are measured, not hidden.** They are reported in their own row and are not gated, so documenting a weakness never breaks the build.
 - **Latency limits are loose.** Shared CI machines are noisy; the gate only catches orders of magnitude, such as a regex with catastrophic backtracking.
 
+### 8. Entities are open, packs carry their own test data
+
+An entity is a name such as `US_SSN`, not a member of an enum in the core, so adding one never means editing the engine. Each pack brings detectors *and* samplers, negatives and known gaps. That buys three things for free with every new pack: the contract test (`assert_pack_is_sound`), the property-based tests and a section in the benchmark.
+
+Third-party packs are found through the `llm_firewall.packs` entry point group, the same mechanism pytest uses for its plugins.
+
+### 9. Configuration is data, never code
+
+The YAML file is read with `yaml.safe_load`, and every model forbids unknown keys, so `pakcs:` is an error rather than an ignored line. A validator can only be `luhn` or a module *inside* python-stdnum, so a configuration file cannot import arbitrary code. Checks that need more than one part, such as a policy naming an entity that nothing detects, run when the guard is assembled. All of it happens at startup.
+
+### 10. When detections overlap, a checksum beats a shape
+
+Overlapping findings are merged so that no character of either survives. The label goes to the strictest action first, then to the finding confirmed by a checksum, then to the longest. `762 52 2523` is a valid US SSN; before this rule it could be labelled as a Spanish phone number when both packs were enabled.
+
 ## Known gaps
 
 Some of these are written as `xfail` tests, which start failing the day the gap is closed.
@@ -58,7 +77,9 @@ Some of these are written as `xfail` tests, which start failing the day the gap 
 - **Obfuscated output**: spelled-out or spaced-out digits are not detected.
 - **Rephrased injections** get past the patterns.
 - **Phone lookalikes**: a nine-digit reference starting with 6 to 9 is masked as a phone.
-- **Glued values**: a DNI written straight after a letter, such as `NIF12345678Z`, is not detected.
+- **Glued values**: an ID written straight after a letter, such as `NIF12345678Z`, is not detected.
+- **Bare US numbers**: SSNs and phone numbers without separators are not detected, because nine or ten bare digits are too common in business text.
+- **Custom regexes** come from configuration and are trusted. A pathological one can be slow; the benchmark's latency gate only covers built-in packs.
 - **Tracebacks**: an exception message can contain a fragment of the text being processed, and uvicorn logs it.
 - **No streaming**: the output guard needs the whole reply.
 - **No rate limiting.**

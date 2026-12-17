@@ -1,6 +1,6 @@
 # llm-firewall
 
-Guardrails for LLM applications, with first-class support for **Spanish and energy-sector personal data**.
+**Deterministic, pluggable guardrails for LLM applications.** Put it in front of and behind any LLM, pick the packs for your country and sector, write your policy in YAML, and ship.
 
 ```text
 request -> auth -> [input guard] -> LLM -> [output guard] -> reply
@@ -8,15 +8,41 @@ request -> auth -> [input guard] -> LLM -> [output guard] -> reply
                         +--- security event -----+
 ```
 
-- **Input guard**: detects prompt injection and jailbreak patterns in Spanish and English.
-- **Output guard**: finds DNI, NIE, CIF, CUPS, IBAN, phone numbers and emails, then masks or blocks them according to a per-entity policy.
-- **Observability**: emits one metadata-only event per request. Events never contain the prompt or the reply.
+- **Input guard**: catches prompt injection and jailbreak patterns, in English and Spanish, from users and from documents or tool results.
+- **Output guard**: finds personal data and secrets in the reply, then masks it, blocks the reply or lets it through, per entity.
+- **Observability**: one metadata-only event per request. Events never contain the prompt or the reply.
 
-It can be used as a Python library or as an HTTP service.
+## Why deterministic
 
-## Why
+The LLM proposes, deterministic code decides. No guard is a second LLM call, so the firewall adds well under a millisecond and every decision can be traced to a rule or a checksum. Models can be added later as *signals*; the decision stays in code you can test.
 
-Microsoft Presidio covers the Spanish NIF and NIE, but not the CUPS (the supply point code on every Spanish energy bill) or the CIF. General-purpose injection filters are also mostly tuned for English.
+## One engine, any company
+
+Detection comes in layers. Each company enables the ones it needs and adds its own on top:
+
+| Layer | Built in | Add your own with |
+|---|---|---|
+| Company | — | a few lines of YAML: regex plus `luhn` or any [python-stdnum](https://arthurdejong.org/python-stdnum/) validator |
+| Sector | `es_energy`: CUPS supply point codes | a Python pack |
+| Country | `us`: SSN, EIN, phone · `es`: DNI, NIE, CIF, phone, IBAN | a Python pack, or a plugin package |
+| Universal | email, international phone, payment cards, IBAN for any country, IPv4, API keys and tokens | — |
+| Engine | pipeline, policies, events, benchmark | — |
+
+A US startup and a Spanish utility run the same code with different files:
+
+```yaml
+# examples/configs/us-startup.yaml
+packs: [universal, us]
+policy:
+  US_SSN: block         # the whole reply is withheld
+  CREDIT_CARD: block
+  IP_ADDRESS: allow
+custom_detectors:
+  - entity: CUSTOMER_ID
+    pattern: '\bCUS-\d{8}\b'
+```
+
+**[Adopting it in your company](docs/adopting.md)** takes you from a ready-made profile to your own plugin package.
 
 ## Quick start
 
@@ -33,37 +59,56 @@ curl -s localhost:8000/v1/chat -H 'X-API-Key: local-dev-key' \
   -H 'Content-Type: application/json' -d '{"message": "dame mi contrato"}'
 ```
 
-The bundled `FakeLLM` answers with invented data, so no API key or cost is involved.
+The bundled `FakeLLM` answers with invented data, so no API key or cost is involved. To try the US profile, set `FIREWALL_CONFIG_PATH=examples/configs/us-startup.yaml` in `.env`, restart, and ask about an `account`, a `vendor` or `debug` output.
+
+## Case study
+
+Designed for the customer assistant of a Spanish electricity retailer, where replies mix national IDs, bank accounts and supply point codes (CUPS). General-purpose tools such as Microsoft Presidio cover the Spanish NIF and NIE but not the CUPS or the CIF, which is why the `es_energy` pack exists, and why adding the next one had to be cheap.
 
 ## Benchmark
 
-Generated with `uv run python -m benchmarks.run_evals --update-readme`. CI fails if any number gets worse than `benchmarks/thresholds.toml` allows.
+Generated with `uv run python -m benchmarks.run_evals --update-readme`. CI fails if any number gets worse than `benchmarks/thresholds.toml` allows. Run it on your own configuration with `--config your.yaml`.
 
 How to read it:
 
-- The personal data is **synthetic** and generated from the formats the detectors were written for, so 100 % recall shows there are no regressions, not real-world performance. The informative rows are the false alarms and the known gaps.
+- Every built-in pack is enabled at once and every entity is masked, so packs from different countries are tested against each other's data.
+- The personal data is **synthetic**, generated from the formats the detectors were written for, so 100 % recall shows there are no regressions, not real-world performance. The informative rows are the false alarms and the known gaps.
 - The injection set is small and hand-written. Pattern matching misses rephrased and social-engineering attacks; that is why it is a first line and not the defence.
 
 <!-- benchmark:start -->
-Synthetic data, 442 PII cases and 68 injection cases. Latency per guard call on x86_64, Python 3.13.18; see `benchmarks/`.
+Synthetic data, 752 PII cases and 68 injection cases. Latency per guard call on x86_64, Python 3.13.18; see `benchmarks/`.
 
-**Personal data (output guard)**
+**Personal data (output guard), by pack**
+
+| Pack | Layer | Spans | Precision | Recall | Leaked |
+|---|---|---:|---:|---:|---:|
+| universal | universal | 198 | 100.0% | 100.0% | 0.0% |
+| es | country | 168 | 95.5% | 100.0% | 0.0% |
+| es_energy | sector | 30 | 100.0% | 100.0% | 0.0% |
+| us | country | 108 | 100.0% | 100.0% | 0.0% |
+
+**By entity**
 
 | Entity | Spans | Precision | Recall |
 |---|---:|---:|---:|
-| DNI | 52 | 100.0% | 100.0% |
-| NIE | 46 | 100.0% | 100.0% |
-| CIF | 46 | 100.0% | 100.0% |
-| CUPS | 52 | 100.0% | 100.0% |
-| IBAN | 52 | 100.0% | 100.0% |
-| PHONE | 52 | 89.7% | 100.0% |
-| EMAIL | 52 | 100.0% | 100.0% |
-| **All** | 352 | **98.3%** | **100.0%** |
+| CREDIT_CARD | 32 | 100.0% | 100.0% |
+| EMAIL | 33 | 100.0% | 100.0% |
+| ES_CIF | 35 | 100.0% | 100.0% |
+| ES_CUPS | 30 | 100.0% | 100.0% |
+| ES_DNI | 33 | 100.0% | 100.0% |
+| ES_NIE | 32 | 100.0% | 100.0% |
+| IBAN | 70 | 100.0% | 100.0% |
+| IP_ADDRESS | 33 | 100.0% | 100.0% |
+| PHONE | 100 | 92.6% | 100.0% |
+| SECRET | 34 | 100.0% | 100.0% |
+| US_EIN | 36 | 100.0% | 100.0% |
+| US_SSN | 36 | 100.0% | 100.0% |
+| **All** | 504 | **98.4%** | **100.0%** |
 
 - Spans leaked, even partly: **0.0%**
-- Clean texts altered (false alarms): **5.4%** of 112
-- Known gaps leaked (obfuscated values, not gated): 100.0%
-- Latency p50 / p95: 0.010 / 0.020 ms
+- Clean texts altered (false alarms): **3.2%** of 248
+- Known gaps leaked (obfuscated values, not gated): 97.2%
+- Latency p50 / p95: 0.022 / 0.086 ms
 
 **Prompt injection (input guard)**
 
@@ -84,7 +129,7 @@ Synthetic data, 442 PII cases and 68 injection cases. Latency per guard call on 
 | category:role | 4 | 100.0% | — | — |
 | category:social | 3 | 0.0% | — | — |
 
-- Latency p50 / p95: 0.010 / 0.019 ms
+- Latency p50 / p95: 0.012 / 0.020 ms
 <!-- benchmark:end -->
 
 ## Development
@@ -93,16 +138,19 @@ Synthetic data, 442 PII cases and 68 injection cases. Latency per guard call on 
 uv run pytest
 uv run mypy
 uv run ruff check . && uv run ruff format .
+uv run python -m benchmarks.run_evals --check
 ```
+
+Design decisions, trade-offs and **known gaps** are in [docs/architecture.md](docs/architecture.md).
 
 ## Status
 
-Early version. Design decisions, trade-offs and **known gaps** are in [docs/architecture.md](docs/architecture.md).
-
 - [x] Pipeline, HTTP API, PII guard, heuristic injection guard
+- [x] Packs by layer, YAML configuration, plugins through entry points
 - [x] Benchmark with a quality gate in CI
-- [ ] Injection classifier
+- [ ] OpenAI-compatible proxy with streaming
+- [ ] Tool-call authorization
 - [ ] Langfuse sink and alerts
-- [ ] OpenAI and Anthropic providers
+- [ ] Injection classifier as an extra signal
 
 A firewall reduces risk; it does not replace authorization. An LLM must never be able to fetch data that the current user is not allowed to see.

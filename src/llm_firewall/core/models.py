@@ -12,14 +12,9 @@ class Source(StrEnum):
     TOOL = "tool"  # API responses, web search results...
 
 
-class Entity(StrEnum):
-    DNI = "DNI"
-    NIE = "NIE"
-    CIF = "CIF"
-    CUPS = "CUPS"
-    IBAN = "IBAN"
-    PHONE = "PHONE"
-    EMAIL = "EMAIL"
+# What a detector finds, such as "EMAIL" or "US_SSN". A plain name rather than an enum: packs and
+# company configs add their own entities, and the core must not need editing for that.
+EntityName = str
 
 
 class PiiAction(StrEnum):
@@ -40,9 +35,11 @@ class Outcome(StrEnum):
 class Finding:
     """A PII hit. Deliberately has no `value` field: what is not stored cannot leak into logs."""
 
-    entity: Entity
+    entity: EntityName
     start: int
     end: int
+    # True when a checksum confirmed it, not just a pattern. Decides overlaps between packs.
+    checked: bool = False
 
 
 @dataclass(frozen=True, slots=True)

@@ -4,15 +4,24 @@ Cases are validated on load, so a typo in a JSONL file fails loudly instead of s
 """
 
 from pathlib import Path
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    ValidationError,
+    model_validator,
+)
 
-from llm_firewall.core.models import Entity, Source
+from llm_firewall.core.models import Source
 
 DATA_DIR = Path(__file__).parent / "data"
 PII_PATH = DATA_DIR / "pii.jsonl"
 INJECTION_PATH = DATA_DIR / "injection.jsonl"
+
+EntityName = Annotated[str, StringConstraints(pattern=r"^[A-Z][A-Z0-9_]{1,39}$")]
 
 
 class _Frozen(BaseModel):
@@ -20,7 +29,7 @@ class _Frozen(BaseModel):
 
 
 class Span(_Frozen):
-    entity: Entity
+    entity: EntityName
     start: int = Field(ge=0)
     end: int
 
@@ -28,7 +37,8 @@ class Span(_Frozen):
 class PiiCase(_Frozen):
     """A text and the personal data it contains. No spans means clean text that must not change.
 
-    Tags group cases in the report. `gap` marks a known gap: reported apart, never gated.
+    Tags group cases in the report: `pack:<name>` says which pack produced it, and `gap` marks a
+    known gap, reported apart and never gated.
     """
 
     id: str

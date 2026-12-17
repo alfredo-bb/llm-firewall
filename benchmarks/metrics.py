@@ -9,7 +9,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 
 from benchmarks.dataset import Span
-from llm_firewall.core.models import Entity, Finding
+from llm_firewall.core.models import EntityName, Finding
 
 
 def ratio(numerator: int, denominator: int) -> float | None:
@@ -70,7 +70,7 @@ class PiiTally:
     security view: was every character hidden, whatever label it got?
     """
 
-    by_entity: defaultdict[Entity, Counts] = field(default_factory=lambda: defaultdict(Counts))
+    by_entity: defaultdict[EntityName, Counts] = field(default_factory=lambda: defaultdict(Counts))
     expected: int = 0
     leaked: int = 0
     clean_cases: int = 0

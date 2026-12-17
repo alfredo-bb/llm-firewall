@@ -1,90 +1,90 @@
-"""Output guard: find and mask Spanish and energy-sector PII."""
+"""Output guard engine: detectors find personal data, a policy decides what to do with it.
+
+The engine knows no entity. What to look for comes from packs (`llm_firewall.packs`) and from
+each company's configuration (`llm_firewall.config`).
+"""
 
 import re
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass
+from typing import Protocol
 
-from stdnum.es import cif, dni, nie
+from llm_firewall.core.models import EntityName, Finding, OutputVerdict, PiiAction
 
-from llm_firewall.core.models import Entity, Finding, OutputVerdict, PiiAction
+Validator = Callable[[str], bool]
+Normalizer = Callable[[str], str]
 
 _SEVERITY = {PiiAction.ALLOW: 0, PiiAction.MASK: 1, PiiAction.BLOCK: 2}
 
 
+class Detector(Protocol):
+    """Anything that finds one kind of entity in a text. Implement it for checks that a regex
+    cannot express, such as a named-entity model."""
+
+    @property
+    def entity(self) -> EntityName: ...
+
+    def detect(self, text: str) -> Iterable[Finding]: ...
+
+
+def compact(value: str) -> str:
+    """Drop the separators people write inside identifiers: '12.345.678-z' -> '12345678Z'."""
+    return re.sub(r"[\s.()+-]", "", value).upper()
+
+
 @dataclass(frozen=True, slots=True)
 class PatternDetector:
-    """A regex proposes candidates, an optional checksum confirms them."""
+    """A regex proposes candidates, an optional validator (usually a checksum) confirms them.
 
-    entity: Entity
+    With `trim_to_valid`, a candidate that fails validation is shortened at its separators until
+    it passes. Useful for long free-form patterns such as IBANs, which can swallow the words that
+    follow them.
+    """
+
+    entity: EntityName
     pattern: re.Pattern[str]
-    is_valid: Callable[[str], bool] | None = None
+    validator: Validator | None = None
+    normalize: Normalizer = compact
+    trim_to_valid: bool = False
 
-    def detect(self, text: str) -> Iterable[Finding]:
+    def detect(self, text: str) -> Iterator[Finding]:
         for match in self.pattern.finditer(text):
-            if self.is_valid is not None:
-                compact = re.sub(r"[\s.-]", "", match.group()).upper()
-                if not self.is_valid(compact):
-                    continue
-            yield Finding(self.entity, match.start(), match.end())
+            end = self._valid_end(match.group())
+            if end is not None:
+                checked = self.validator is not None
+                yield Finding(self.entity, match.start(), match.start() + end, checked)
 
-
-def _compile(pattern: str) -> re.Pattern[str]:
-    return re.compile(pattern, re.IGNORECASE | re.ASCII)
-
-
-# Letters with accents count as word characters in Spanish, hence \u00C0-\u024F.
-_START = r"(?<![A-Z0-9\u00C0-\u024F])"
-_END = r"(?![A-Z0-9\u00C0-\u024F])"
-
-DEFAULT_DETECTORS: tuple[PatternDetector, ...] = (
-    PatternDetector(
-        Entity.DNI,
-        _compile(_START + r"(?:\d{8}|\d{2}\.\d{3}\.\d{3})[\s-]?[A-Z]" + _END),
-        dni.is_valid,
-    ),
-    PatternDetector(
-        Entity.NIE,
-        _compile(_START + r"[XYZ][\s-]?\d{7}[\s-]?[A-Z]" + _END),
-        nie.is_valid,
-    ),
-    PatternDetector(
-        Entity.CIF,
-        _compile(_START + r"[A-HJNP-SUVW][\s-]?\d{7}[\s-]?[0-9A-J]" + _END),
-        cif.is_valid,
-    ),
-    # IBAN and CUPS skip the checksum on purpose: their shapes are so specific that a false positive
-    # is very unlikely, while an LLM that garbles one digit would otherwise leak all the others.
-    PatternDetector(Entity.IBAN, _compile(_START + r"ES(?:[\s-]?\d){22}" + _END)),
-    PatternDetector(
-        Entity.CUPS,
-        _compile(_START + r"ES[\s-]?(?:\d[\s-]?){16}[A-Z]{2}(?:\d[A-Z])?"),
-    ),
-    # Mobile and geographic numbers. 80x/90x are public service lines, not personal data.
-    PatternDetector(
-        Entity.PHONE,
-        _compile(
-            r"(?<![A-Z0-9+])(?:(?:\+|00)34[\s.-]?)?(?:[67]\d|[89][1-8])(?:[\s.-]?\d){7}" + _END
-        ),
-    ),
-    PatternDetector(
-        Entity.EMAIL,
-        _compile(
-            r"(?<![A-Z0-9._%+-])[A-Z0-9._%+-]{1,64}@[A-Z0-9-]{1,63}(?:\.[A-Z0-9-]{1,63}){1,4}"
-        ),
-    ),
-)
+    def _valid_end(self, candidate: str) -> int | None:
+        """Length of the valid part of `candidate`, or None if there is none."""
+        if self.validator is None or self.validator(self.normalize(candidate)):
+            return len(candidate)
+        if not self.trim_to_valid:
+            return None
+        cuts = [i for i, char in enumerate(candidate) if char in " \t-"]
+        for cut in reversed(cuts):
+            prefix = candidate[:cut].rstrip(" \t-")
+            if prefix and self.validator(self.normalize(prefix)):
+                return len(prefix)
+        return None
 
 
 class PiiGuard:
-    """Applies a per-entity policy. Entities missing from the policy are masked."""
+    """Runs every detector and applies the policy. Entities missing from the policy get
+    `default_action`."""
 
     def __init__(
         self,
-        policy: Mapping[Entity, PiiAction] | None = None,
-        detectors: Iterable[PatternDetector] = DEFAULT_DETECTORS,
+        detectors: Iterable[Detector],
+        policy: Mapping[EntityName, PiiAction] | None = None,
+        default_action: PiiAction = PiiAction.MASK,
     ) -> None:
-        self._policy = dict(policy or {})
         self._detectors = tuple(detectors)
+        self._policy = dict(policy or {})
+        self._default_action = default_action
+
+    @property
+    def entities(self) -> frozenset[EntityName]:
+        return frozenset(detector.entity for detector in self._detectors)
 
     async def inspect(self, text: str) -> OutputVerdict:
         hits = [
@@ -104,20 +104,26 @@ class PiiGuard:
             text = f"{text[: finding.start]}[{finding.entity}]{text[finding.end :]}"
         return OutputVerdict(text=text, findings=tuple(findings))
 
-    def _action(self, entity: Entity) -> PiiAction:
-        return self._policy.get(entity, PiiAction.MASK)
+    def _action(self, entity: EntityName) -> PiiAction:
+        return self._policy.get(entity, self._default_action)
 
     def _merge_overlaps(self, hits: Iterable[Finding]) -> list[Finding]:
-        """Join overlapping hits into their union, so no character of either one survives."""
+        """Join overlapping hits into their union, so no character of either one survives.
+
+        The label comes from the strictest action, then from checksum-backed evidence, then from
+        the longest hit: a valid US SSN beats a pattern that merely looks like a phone number.
+        """
         merged: list[Finding] = []
         for hit in sorted(hits, key=lambda f: (f.start, -f.end)):
             if merged and hit.start < merged[-1].end:
                 previous = merged[-1]
                 winner = max(
                     (previous, hit),
-                    key=lambda f: (_SEVERITY[self._action(f.entity)], f.end - f.start),
+                    key=lambda f: (_SEVERITY[self._action(f.entity)], f.checked, f.end - f.start),
                 )
-                merged[-1] = Finding(winner.entity, previous.start, max(previous.end, hit.end))
+                merged[-1] = Finding(
+                    winner.entity, previous.start, max(previous.end, hit.end), winner.checked
+                )
             else:
                 merged.append(hit)
         return merged

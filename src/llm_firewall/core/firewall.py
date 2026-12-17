@@ -74,7 +74,7 @@ class Firewall:
                     outcome=outcome,
                     latency_ms=round((time.perf_counter() - started) * 1000, 2),
                     rule_ids=input_verdict.rule_ids,
-                    entities=dict(Counter(f.entity.value for f in output_verdict.findings)),
+                    entities=dict(Counter(f.entity for f in output_verdict.findings)),
                     error_type=error_type,
                 )
             )

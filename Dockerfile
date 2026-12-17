@@ -6,6 +6,8 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY README.md ./
 COPY src ./src
+COPY firewall.yaml ./
+COPY examples/configs ./examples/configs
 RUN uv sync --frozen --no-dev
 USER nobody
 EXPOSE 8000

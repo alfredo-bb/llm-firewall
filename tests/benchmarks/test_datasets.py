@@ -6,17 +6,20 @@ from collections.abc import Callable
 import pytest
 from stdnum import iban
 from stdnum.es import cif, cups, dni, nie
+from stdnum.us import ein, ssn
 
 from benchmarks import generate_pii
 from benchmarks.dataset import PII_PATH, PiiCase, load_injection, load_pii
-from llm_firewall.core.models import Entity
 
-VALIDATORS: dict[Entity, Callable[[str], bool]] = {
-    Entity.DNI: dni.is_valid,
-    Entity.NIE: nie.is_valid,
-    Entity.CIF: cif.is_valid,
-    Entity.IBAN: iban.is_valid,
-    Entity.CUPS: cups.is_valid,
+# Checked here with python-stdnum directly, independently of the detectors' regexes.
+VALIDATORS: dict[str, Callable[[str], bool]] = {
+    "ES_DNI": dni.is_valid,
+    "ES_NIE": nie.is_valid,
+    "ES_CIF": cif.is_valid,
+    "ES_CUPS": cups.is_valid,
+    "IBAN": iban.is_valid,
+    "US_SSN": ssn.is_valid,
+    "US_EIN": ein.is_valid,
 }
 
 
