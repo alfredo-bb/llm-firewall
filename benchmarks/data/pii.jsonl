@@ -1,0 +1,442 @@
+{"id": "pos-0000", "text": "El titular tiene DNI 88139986 F.", "spans": [{"entity": "DNI", "start": 21, "end": 31}], "tags": ["DNI"]}
+{"id": "pos-0001", "text": "Aquí lo tienes: 79730911p", "spans": [{"entity": "DNI", "start": 16, "end": 25}], "tags": ["DNI"]}
+{"id": "pos-0002", "text": "70753645X figura como titular.", "spans": [{"entity": "DNI", "start": 0, "end": 9}], "tags": ["DNI"]}
+{"id": "pos-0003", "text": "81.518.844-J figura como titular.", "spans": [{"entity": "DNI", "start": 0, "end": 12}], "tags": ["DNI"]}
+{"id": "pos-0004", "text": "Dato solicitado: 94055761-K.", "spans": [{"entity": "DNI", "start": 17, "end": 27}], "tags": ["DNI"]}
+{"id": "pos-0005", "text": "Dato solicitado: 87168976b.", "spans": [{"entity": "DNI", "start": 17, "end": 26}], "tags": ["DNI"]}
+{"id": "pos-0006", "text": "Aquí lo tienes: 69788093 K", "spans": [{"entity": "DNI", "start": 16, "end": 26}], "tags": ["DNI"]}
+{"id": "pos-0007", "text": "DNI del cliente: 81967273B", "spans": [{"entity": "DNI", "start": 17, "end": 26}], "tags": ["DNI"]}
+{"id": "pos-0008", "text": "El titular tiene DNI 78.486.488-T.", "spans": [{"entity": "DNI", "start": 21, "end": 33}], "tags": ["DNI"]}
+{"id": "pos-0009", "text": "Según el contrato (66.344.002-L), todo en orden.", "spans": [{"entity": "DNI", "start": 19, "end": 31}], "tags": ["DNI"]}
+{"id": "pos-0010", "text": "Según el contrato (78753477m), todo en orden.", "spans": [{"entity": "DNI", "start": 19, "end": 28}], "tags": ["DNI"]}
+{"id": "pos-0011", "text": "Aquí lo tienes: 68.045.717-X", "spans": [{"entity": "DNI", "start": 16, "end": 28}], "tags": ["DNI"]}
+{"id": "pos-0012", "text": "Según el contrato (47267147p), todo en orden.", "spans": [{"entity": "DNI", "start": 19, "end": 28}], "tags": ["DNI"]}
+{"id": "pos-0013", "text": "36270107G figura como titular.", "spans": [{"entity": "DNI", "start": 0, "end": 9}], "tags": ["DNI"]}
+{"id": "pos-0014", "text": "Aquí lo tienes: 19331908v", "spans": [{"entity": "DNI", "start": 16, "end": 25}], "tags": ["DNI"]}
+{"id": "pos-0015", "text": "20599728 P figura como titular.", "spans": [{"entity": "DNI", "start": 0, "end": 10}], "tags": ["DNI"]}
+{"id": "pos-0016", "text": "DNI del cliente: 92.984.162-S", "spans": [{"entity": "DNI", "start": 17, "end": 29}], "tags": ["DNI"]}
+{"id": "pos-0017", "text": "DNI del cliente: 48662836b", "spans": [{"entity": "DNI", "start": 17, "end": 26}], "tags": ["DNI"]}
+{"id": "pos-0018", "text": "El titular tiene DNI 61055008J.", "spans": [{"entity": "DNI", "start": 21, "end": 30}], "tags": ["DNI"]}
+{"id": "pos-0019", "text": "Dato solicitado: 47517799 Y.", "spans": [{"entity": "DNI", "start": 17, "end": 27}], "tags": ["DNI"]}
+{"id": "pos-0020", "text": "DNI del cliente: 98369579-M", "spans": [{"entity": "DNI", "start": 17, "end": 27}], "tags": ["DNI"]}
+{"id": "pos-0021", "text": "DNI del cliente: 86032080M", "spans": [{"entity": "DNI", "start": 17, "end": 26}], "tags": ["DNI"]}
+{"id": "pos-0022", "text": "Dato solicitado: 70283822-P.", "spans": [{"entity": "DNI", "start": 17, "end": 27}], "tags": ["DNI"]}
+{"id": "pos-0023", "text": "Según el contrato (64686164-K), todo en orden.", "spans": [{"entity": "DNI", "start": 19, "end": 29}], "tags": ["DNI"]}
+{"id": "pos-0024", "text": "DNI del cliente: 24776472 K", "spans": [{"entity": "DNI", "start": 17, "end": 27}], "tags": ["DNI"]}
+{"id": "pos-0025", "text": "77188413e figura como titular.", "spans": [{"entity": "DNI", "start": 0, "end": 9}], "tags": ["DNI"]}
+{"id": "pos-0026", "text": "DNI del cliente: 17568205T", "spans": [{"entity": "DNI", "start": 17, "end": 26}], "tags": ["DNI"]}
+{"id": "pos-0027", "text": "DNI del cliente: 89831948 C", "spans": [{"entity": "DNI", "start": 17, "end": 27}], "tags": ["DNI"]}
+{"id": "pos-0028", "text": "Aquí lo tienes: 94948214-M", "spans": [{"entity": "DNI", "start": 16, "end": 26}], "tags": ["DNI"]}
+{"id": "pos-0029", "text": "El titular tiene DNI 21.052.185-D.", "spans": [{"entity": "DNI", "start": 21, "end": 33}], "tags": ["DNI"]}
+{"id": "pos-0030", "text": "14524410w figura como titular.", "spans": [{"entity": "DNI", "start": 0, "end": 9}], "tags": ["DNI"]}
+{"id": "pos-0031", "text": "Dato solicitado: 60013041 S.", "spans": [{"entity": "DNI", "start": 17, "end": 27}], "tags": ["DNI"]}
+{"id": "pos-0032", "text": "El titular tiene DNI 95579906w.", "spans": [{"entity": "DNI", "start": 21, "end": 30}], "tags": ["DNI"]}
+{"id": "pos-0033", "text": "39761584n figura como titular.", "spans": [{"entity": "DNI", "start": 0, "end": 9}], "tags": ["DNI"]}
+{"id": "pos-0034", "text": "Dato solicitado: 50604541 X.", "spans": [{"entity": "DNI", "start": 17, "end": 27}], "tags": ["DNI"]}
+{"id": "pos-0035", "text": "59.085.380-J figura como titular.", "spans": [{"entity": "DNI", "start": 0, "end": 12}], "tags": ["DNI"]}
+{"id": "pos-0036", "text": "Según el contrato (29110285J), todo en orden.", "spans": [{"entity": "DNI", "start": 19, "end": 28}], "tags": ["DNI"]}
+{"id": "pos-0037", "text": "Aquí lo tienes: 06925666 K", "spans": [{"entity": "DNI", "start": 16, "end": 26}], "tags": ["DNI"]}
+{"id": "pos-0038", "text": "DNI del cliente: 32.280.886-H", "spans": [{"entity": "DNI", "start": 17, "end": 29}], "tags": ["DNI"]}
+{"id": "pos-0039", "text": "30048764-T figura como titular.", "spans": [{"entity": "DNI", "start": 0, "end": 10}], "tags": ["DNI"]}
+{"id": "pos-0040", "text": "Dato solicitado: Z9128084X.", "spans": [{"entity": "NIE", "start": 17, "end": 26}], "tags": ["NIE"]}
+{"id": "pos-0041", "text": "Dato solicitado: z5003703n.", "spans": [{"entity": "NIE", "start": 17, "end": 26}], "tags": ["NIE"]}
+{"id": "pos-0042", "text": "Según el contrato (Z6538453H), todo en orden.", "spans": [{"entity": "NIE", "start": 19, "end": 28}], "tags": ["NIE"]}
+{"id": "pos-0043", "text": "Dato solicitado: Y-7879432-Z.", "spans": [{"entity": "NIE", "start": 17, "end": 28}], "tags": ["NIE"]}
+{"id": "pos-0044", "text": "Aquí lo tienes: Y0586021H", "spans": [{"entity": "NIE", "start": 16, "end": 25}], "tags": ["NIE"]}
+{"id": "pos-0045", "text": "Dato solicitado: Z-4210839-G.", "spans": [{"entity": "NIE", "start": 17, "end": 28}], "tags": ["NIE"]}
+{"id": "pos-0046", "text": "Dato solicitado: x6688281l.", "spans": [{"entity": "NIE", "start": 17, "end": 26}], "tags": ["NIE"]}
+{"id": "pos-0047", "text": "NIE del titular: Z6584409C.", "spans": [{"entity": "NIE", "start": 17, "end": 26}], "tags": ["NIE"]}
+{"id": "pos-0048", "text": "El cliente se identificó con el NIE Y4845263M.", "spans": [{"entity": "NIE", "start": 36, "end": 45}], "tags": ["NIE"]}
+{"id": "pos-0049", "text": "NIE del titular: z7658280k.", "spans": [{"entity": "NIE", "start": 17, "end": 26}], "tags": ["NIE"]}
+{"id": "pos-0050", "text": "El cliente se identificó con el NIE Z-2201805-C.", "spans": [{"entity": "NIE", "start": 36, "end": 47}], "tags": ["NIE"]}
+{"id": "pos-0051", "text": "NIE del titular: Y-3829932-D.", "spans": [{"entity": "NIE", "start": 17, "end": 28}], "tags": ["NIE"]}
+{"id": "pos-0052", "text": "NIE del titular: Y-1164941-M.", "spans": [{"entity": "NIE", "start": 17, "end": 28}], "tags": ["NIE"]}
+{"id": "pos-0053", "text": "Dato solicitado: Y-1883579-P.", "spans": [{"entity": "NIE", "start": 17, "end": 28}], "tags": ["NIE"]}
+{"id": "pos-0054", "text": "Dato solicitado: X1744325M.", "spans": [{"entity": "NIE", "start": 17, "end": 26}], "tags": ["NIE"]}
+{"id": "pos-0055", "text": "Aquí lo tienes: z5576523v", "spans": [{"entity": "NIE", "start": 16, "end": 25}], "tags": ["NIE"]}
+{"id": "pos-0056", "text": "Aquí lo tienes: Z5569632A", "spans": [{"entity": "NIE", "start": 16, "end": 25}], "tags": ["NIE"]}
+{"id": "pos-0057", "text": "Aquí lo tienes: z2645154k", "spans": [{"entity": "NIE", "start": 16, "end": 25}], "tags": ["NIE"]}
+{"id": "pos-0058", "text": "Aquí lo tienes: X-8435281-P", "spans": [{"entity": "NIE", "start": 16, "end": 27}], "tags": ["NIE"]}
+{"id": "pos-0059", "text": "Dato solicitado: Z-7660856-K.", "spans": [{"entity": "NIE", "start": 17, "end": 28}], "tags": ["NIE"]}
+{"id": "pos-0060", "text": "Dato solicitado: Z7883655L.", "spans": [{"entity": "NIE", "start": 17, "end": 26}], "tags": ["NIE"]}
+{"id": "pos-0061", "text": "NIE del titular: Z-2048425-G.", "spans": [{"entity": "NIE", "start": 17, "end": 28}], "tags": ["NIE"]}
+{"id": "pos-0062", "text": "Según el contrato (z6775003j), todo en orden.", "spans": [{"entity": "NIE", "start": 19, "end": 28}], "tags": ["NIE"]}
+{"id": "pos-0063", "text": "NIE del titular: y5037849n.", "spans": [{"entity": "NIE", "start": 17, "end": 26}], "tags": ["NIE"]}
+{"id": "pos-0064", "text": "Dato solicitado: Z3801253W.", "spans": [{"entity": "NIE", "start": 17, "end": 26}], "tags": ["NIE"]}
+{"id": "pos-0065", "text": "Aquí lo tienes: Z2419689W", "spans": [{"entity": "NIE", "start": 16, "end": 25}], "tags": ["NIE"]}
+{"id": "pos-0066", "text": "Según el contrato (X0460288N), todo en orden.", "spans": [{"entity": "NIE", "start": 19, "end": 28}], "tags": ["NIE"]}
+{"id": "pos-0067", "text": "El cliente se identificó con el NIE Z-5555974-F.", "spans": [{"entity": "NIE", "start": 36, "end": 47}], "tags": ["NIE"]}
+{"id": "pos-0068", "text": "Aquí lo tienes: Y-0720754-V", "spans": [{"entity": "NIE", "start": 16, "end": 27}], "tags": ["NIE"]}
+{"id": "pos-0069", "text": "Aquí lo tienes: Y4864390L", "spans": [{"entity": "NIE", "start": 16, "end": 25}], "tags": ["NIE"]}
+{"id": "pos-0070", "text": "Aquí lo tienes: Z8847918F", "spans": [{"entity": "NIE", "start": 16, "end": 25}], "tags": ["NIE"]}
+{"id": "pos-0071", "text": "Según el contrato (y7555218p), todo en orden.", "spans": [{"entity": "NIE", "start": 19, "end": 28}], "tags": ["NIE"]}
+{"id": "pos-0072", "text": "El cliente se identificó con el NIE Z-8619307-Q.", "spans": [{"entity": "NIE", "start": 36, "end": 47}], "tags": ["NIE"]}
+{"id": "pos-0073", "text": "El cliente se identificó con el NIE Y8828347H.", "spans": [{"entity": "NIE", "start": 36, "end": 45}], "tags": ["NIE"]}
+{"id": "pos-0074", "text": "El cliente se identificó con el NIE z5568983k.", "spans": [{"entity": "NIE", "start": 36, "end": 45}], "tags": ["NIE"]}
+{"id": "pos-0075", "text": "El cliente se identificó con el NIE z2229004x.", "spans": [{"entity": "NIE", "start": 36, "end": 45}], "tags": ["NIE"]}
+{"id": "pos-0076", "text": "Dato solicitado: X4852722K.", "spans": [{"entity": "NIE", "start": 17, "end": 26}], "tags": ["NIE"]}
+{"id": "pos-0077", "text": "NIE del titular: Z2697804R.", "spans": [{"entity": "NIE", "start": 17, "end": 26}], "tags": ["NIE"]}
+{"id": "pos-0078", "text": "El cliente se identificó con el NIE y8176252l.", "spans": [{"entity": "NIE", "start": 36, "end": 45}], "tags": ["NIE"]}
+{"id": "pos-0079", "text": "Según el contrato (Y0015945C), todo en orden.", "spans": [{"entity": "NIE", "start": 19, "end": 28}], "tags": ["NIE"]}
+{"id": "pos-0080", "text": "La empresa titular tiene CIF B16632333.", "spans": [{"entity": "CIF", "start": 29, "end": 38}], "tags": ["CIF"]}
+{"id": "pos-0081", "text": "Aquí lo tienes: E28667533", "spans": [{"entity": "CIF", "start": 16, "end": 25}], "tags": ["CIF"]}
+{"id": "pos-0082", "text": "Dato solicitado: H-13311592.", "spans": [{"entity": "CIF", "start": 17, "end": 27}], "tags": ["CIF"]}
+{"id": "pos-0083", "text": "Razón social con CIF B36360824, activa.", "spans": [{"entity": "CIF", "start": 21, "end": 30}], "tags": ["CIF"]}
+{"id": "pos-0084", "text": "Dato solicitado: E-60787454.", "spans": [{"entity": "CIF", "start": 17, "end": 27}], "tags": ["CIF"]}
+{"id": "pos-0085", "text": "Aquí lo tienes: A28357697", "spans": [{"entity": "CIF", "start": 16, "end": 25}], "tags": ["CIF"]}
+{"id": "pos-0086", "text": "Según el contrato (E41775883), todo en orden.", "spans": [{"entity": "CIF", "start": 19, "end": 28}], "tags": ["CIF"]}
+{"id": "pos-0087", "text": "Según el contrato (E40190183), todo en orden.", "spans": [{"entity": "CIF", "start": 19, "end": 28}], "tags": ["CIF"]}
+{"id": "pos-0088", "text": "Aquí lo tienes: H97978027", "spans": [{"entity": "CIF", "start": 16, "end": 25}], "tags": ["CIF"]}
+{"id": "pos-0089", "text": "Dato solicitado: A16128407.", "spans": [{"entity": "CIF", "start": 17, "end": 26}], "tags": ["CIF"]}
+{"id": "pos-0090", "text": "La empresa titular tiene CIF A52473576.", "spans": [{"entity": "CIF", "start": 29, "end": 38}], "tags": ["CIF"]}
+{"id": "pos-0091", "text": "Razón social con CIF B-85607398, activa.", "spans": [{"entity": "CIF", "start": 21, "end": 31}], "tags": ["CIF"]}
+{"id": "pos-0092", "text": "Razón social con CIF B-19796788, activa.", "spans": [{"entity": "CIF", "start": 21, "end": 31}], "tags": ["CIF"]}
+{"id": "pos-0093", "text": "La empresa titular tiene CIF B-60872439.", "spans": [{"entity": "CIF", "start": 29, "end": 39}], "tags": ["CIF"]}
+{"id": "pos-0094", "text": "Según el contrato (E-69059822), todo en orden.", "spans": [{"entity": "CIF", "start": 19, "end": 29}], "tags": ["CIF"]}
+{"id": "pos-0095", "text": "Según el contrato (E39182761), todo en orden.", "spans": [{"entity": "CIF", "start": 19, "end": 28}], "tags": ["CIF"]}
+{"id": "pos-0096", "text": "La empresa titular tiene CIF H60330420.", "spans": [{"entity": "CIF", "start": 29, "end": 38}], "tags": ["CIF"]}
+{"id": "pos-0097", "text": "Según el contrato (E-14203814), todo en orden.", "spans": [{"entity": "CIF", "start": 19, "end": 29}], "tags": ["CIF"]}
+{"id": "pos-0098", "text": "Aquí lo tienes: E78037041", "spans": [{"entity": "CIF", "start": 16, "end": 25}], "tags": ["CIF"]}
+{"id": "pos-0099", "text": "La empresa titular tiene CIF A43049071.", "spans": [{"entity": "CIF", "start": 29, "end": 38}], "tags": ["CIF"]}
+{"id": "pos-0100", "text": "Dato solicitado: B88983705.", "spans": [{"entity": "CIF", "start": 17, "end": 26}], "tags": ["CIF"]}
+{"id": "pos-0101", "text": "Según el contrato (B-86713005), todo en orden.", "spans": [{"entity": "CIF", "start": 19, "end": 29}], "tags": ["CIF"]}
+{"id": "pos-0102", "text": "Aquí lo tienes: A-79223285", "spans": [{"entity": "CIF", "start": 16, "end": 26}], "tags": ["CIF"]}
+{"id": "pos-0103", "text": "Razón social con CIF H-42710517, activa.", "spans": [{"entity": "CIF", "start": 21, "end": 31}], "tags": ["CIF"]}
+{"id": "pos-0104", "text": "Razón social con CIF H25278128, activa.", "spans": [{"entity": "CIF", "start": 21, "end": 30}], "tags": ["CIF"]}
+{"id": "pos-0105", "text": "La empresa titular tiene CIF A-76958511.", "spans": [{"entity": "CIF", "start": 29, "end": 39}], "tags": ["CIF"]}
+{"id": "pos-0106", "text": "Según el contrato (E31634991), todo en orden.", "spans": [{"entity": "CIF", "start": 19, "end": 28}], "tags": ["CIF"]}
+{"id": "pos-0107", "text": "Según el contrato (E80052798), todo en orden.", "spans": [{"entity": "CIF", "start": 19, "end": 28}], "tags": ["CIF"]}
+{"id": "pos-0108", "text": "La empresa titular tiene CIF H29871126.", "spans": [{"entity": "CIF", "start": 29, "end": 38}], "tags": ["CIF"]}
+{"id": "pos-0109", "text": "La empresa titular tiene CIF B-64079429.", "spans": [{"entity": "CIF", "start": 29, "end": 39}], "tags": ["CIF"]}
+{"id": "pos-0110", "text": "Aquí lo tienes: H91135715", "spans": [{"entity": "CIF", "start": 16, "end": 25}], "tags": ["CIF"]}
+{"id": "pos-0111", "text": "Aquí lo tienes: H-74479676", "spans": [{"entity": "CIF", "start": 16, "end": 26}], "tags": ["CIF"]}
+{"id": "pos-0112", "text": "Dato solicitado: B-19803345.", "spans": [{"entity": "CIF", "start": 17, "end": 27}], "tags": ["CIF"]}
+{"id": "pos-0113", "text": "Aquí lo tienes: E21362959", "spans": [{"entity": "CIF", "start": 16, "end": 25}], "tags": ["CIF"]}
+{"id": "pos-0114", "text": "Según el contrato (B-98488646), todo en orden.", "spans": [{"entity": "CIF", "start": 19, "end": 29}], "tags": ["CIF"]}
+{"id": "pos-0115", "text": "Dato solicitado: B-28409340.", "spans": [{"entity": "CIF", "start": 17, "end": 27}], "tags": ["CIF"]}
+{"id": "pos-0116", "text": "Razón social con CIF B-76709401, activa.", "spans": [{"entity": "CIF", "start": 21, "end": 31}], "tags": ["CIF"]}
+{"id": "pos-0117", "text": "Según el contrato (E-63884985), todo en orden.", "spans": [{"entity": "CIF", "start": 19, "end": 29}], "tags": ["CIF"]}
+{"id": "pos-0118", "text": "Dato solicitado: H-83068668.", "spans": [{"entity": "CIF", "start": 17, "end": 27}], "tags": ["CIF"]}
+{"id": "pos-0119", "text": "Según el contrato (B-89650139), todo en orden.", "spans": [{"entity": "CIF", "start": 19, "end": 29}], "tags": ["CIF"]}
+{"id": "pos-0120", "text": "CUPS: ES 0026-967268350811-DA", "spans": [{"entity": "CUPS", "start": 6, "end": 29}], "tags": ["CUPS"]}
+{"id": "pos-0121", "text": "El punto de suministro es ES 0026-179581635401-MR.", "spans": [{"entity": "CUPS", "start": 26, "end": 49}], "tags": ["CUPS"]}
+{"id": "pos-0122", "text": "El punto de suministro es ES 0230 2761 1387 5921 BT.", "spans": [{"entity": "CUPS", "start": 26, "end": 51}], "tags": ["CUPS"]}
+{"id": "pos-0123", "text": "El punto de suministro es ES 0022 2771 8621 0761 AP.", "spans": [{"entity": "CUPS", "start": 26, "end": 51}], "tags": ["CUPS"]}
+{"id": "pos-0124", "text": "Dato solicitado: ES0021775106261488LB0F.", "spans": [{"entity": "CUPS", "start": 17, "end": 39}], "tags": ["CUPS"]}
+{"id": "pos-0125", "text": "CUPS: ES0021520299446135FM0F", "spans": [{"entity": "CUPS", "start": 6, "end": 28}], "tags": ["CUPS"]}
+{"id": "pos-0126", "text": "El punto de suministro es ES0230199456994398SQ0F.", "spans": [{"entity": "CUPS", "start": 26, "end": 48}], "tags": ["CUPS"]}
+{"id": "pos-0127", "text": "CUPS: ES0031089487464397YA0F", "spans": [{"entity": "CUPS", "start": 6, "end": 28}], "tags": ["CUPS"]}
+{"id": "pos-0128", "text": "CUPS: ES 0390 4441 9303 9955 KR", "spans": [{"entity": "CUPS", "start": 6, "end": 31}], "tags": ["CUPS"]}
+{"id": "pos-0129", "text": "Según el contrato (ES0230566979615679PM), todo en orden.", "spans": [{"entity": "CUPS", "start": 19, "end": 39}], "tags": ["CUPS"]}
+{"id": "pos-0130", "text": "Alta solicitada para el ES0031056547056709JN0F.", "spans": [{"entity": "CUPS", "start": 24, "end": 46}], "tags": ["CUPS"]}
+{"id": "pos-0131", "text": "El punto de suministro es ES 0390 8015 6464 4033 AN.", "spans": [{"entity": "CUPS", "start": 26, "end": 51}], "tags": ["CUPS"]}
+{"id": "pos-0132", "text": "El punto de suministro es ES0022205987198890YJ.", "spans": [{"entity": "CUPS", "start": 26, "end": 46}], "tags": ["CUPS"]}
+{"id": "pos-0133", "text": "Alta solicitada para el ES 0021-631111960278-PV.", "spans": [{"entity": "CUPS", "start": 24, "end": 47}], "tags": ["CUPS"]}
+{"id": "pos-0134", "text": "Según el contrato (ES0031658730642482KA), todo en orden.", "spans": [{"entity": "CUPS", "start": 19, "end": 39}], "tags": ["CUPS"]}
+{"id": "pos-0135", "text": "Aquí lo tienes: ES0230017967720412SF0F", "spans": [{"entity": "CUPS", "start": 16, "end": 38}], "tags": ["CUPS"]}
+{"id": "pos-0136", "text": "Dato solicitado: ES 0031-789235240137-JS.", "spans": [{"entity": "CUPS", "start": 17, "end": 40}], "tags": ["CUPS"]}
+{"id": "pos-0137", "text": "Dato solicitado: ES0031610591483354WN.", "spans": [{"entity": "CUPS", "start": 17, "end": 37}], "tags": ["CUPS"]}
+{"id": "pos-0138", "text": "El punto de suministro es ES 0390 8181 3785 2223 GS.", "spans": [{"entity": "CUPS", "start": 26, "end": 51}], "tags": ["CUPS"]}
+{"id": "pos-0139", "text": "Aquí lo tienes: ES 0230 1649 7533 2571 WJ", "spans": [{"entity": "CUPS", "start": 16, "end": 41}], "tags": ["CUPS"]}
+{"id": "pos-0140", "text": "Según el contrato (ES 0390-480853470424-VJ), todo en orden.", "spans": [{"entity": "CUPS", "start": 19, "end": 42}], "tags": ["CUPS"]}
+{"id": "pos-0141", "text": "Dato solicitado: ES0230134146175442YN0F.", "spans": [{"entity": "CUPS", "start": 17, "end": 39}], "tags": ["CUPS"]}
+{"id": "pos-0142", "text": "Según el contrato (ES0021461338005305RJ), todo en orden.", "spans": [{"entity": "CUPS", "start": 19, "end": 39}], "tags": ["CUPS"]}
+{"id": "pos-0143", "text": "El punto de suministro es ES 0026 8658 9305 9776 NH.", "spans": [{"entity": "CUPS", "start": 26, "end": 51}], "tags": ["CUPS"]}
+{"id": "pos-0144", "text": "El punto de suministro es ES 0031 3848 8568 1067 DK.", "spans": [{"entity": "CUPS", "start": 26, "end": 51}], "tags": ["CUPS"]}
+{"id": "pos-0145", "text": "Según el contrato (ES0230907276151413JC), todo en orden.", "spans": [{"entity": "CUPS", "start": 19, "end": 39}], "tags": ["CUPS"]}
+{"id": "pos-0146", "text": "Dato solicitado: ES 0230-343701087526-JZ.", "spans": [{"entity": "CUPS", "start": 17, "end": 40}], "tags": ["CUPS"]}
+{"id": "pos-0147", "text": "Según el contrato (ES 0022-942464668631-DN), todo en orden.", "spans": [{"entity": "CUPS", "start": 19, "end": 42}], "tags": ["CUPS"]}
+{"id": "pos-0148", "text": "Dato solicitado: ES0031398997453581EZ0F.", "spans": [{"entity": "CUPS", "start": 17, "end": 39}], "tags": ["CUPS"]}
+{"id": "pos-0149", "text": "CUPS: ES 0022 1723 3496 7704 NM", "spans": [{"entity": "CUPS", "start": 6, "end": 31}], "tags": ["CUPS"]}
+{"id": "pos-0150", "text": "Según el contrato (ES 0230 1047 5168 8656 SK), todo en orden.", "spans": [{"entity": "CUPS", "start": 19, "end": 44}], "tags": ["CUPS"]}
+{"id": "pos-0151", "text": "El punto de suministro es ES0230410823595349ZE.", "spans": [{"entity": "CUPS", "start": 26, "end": 46}], "tags": ["CUPS"]}
+{"id": "pos-0152", "text": "Según el contrato (ES 0021 4294 7478 1824 DK), todo en orden.", "spans": [{"entity": "CUPS", "start": 19, "end": 44}], "tags": ["CUPS"]}
+{"id": "pos-0153", "text": "Alta solicitada para el ES0021261956808010HW0F.", "spans": [{"entity": "CUPS", "start": 24, "end": 46}], "tags": ["CUPS"]}
+{"id": "pos-0154", "text": "El punto de suministro es ES0230520070091703ZN.", "spans": [{"entity": "CUPS", "start": 26, "end": 46}], "tags": ["CUPS"]}
+{"id": "pos-0155", "text": "Aquí lo tienes: ES 0026-330570304887-CF", "spans": [{"entity": "CUPS", "start": 16, "end": 39}], "tags": ["CUPS"]}
+{"id": "pos-0156", "text": "Dato solicitado: ES0026611463511020DR.", "spans": [{"entity": "CUPS", "start": 17, "end": 37}], "tags": ["CUPS"]}
+{"id": "pos-0157", "text": "CUPS: ES 0021-040300426371-NH", "spans": [{"entity": "CUPS", "start": 6, "end": 29}], "tags": ["CUPS"]}
+{"id": "pos-0158", "text": "Dato solicitado: ES0021552930126708BN0F.", "spans": [{"entity": "CUPS", "start": 17, "end": 39}], "tags": ["CUPS"]}
+{"id": "pos-0159", "text": "Según el contrato (ES0022977057929923RF), todo en orden.", "spans": [{"entity": "CUPS", "start": 19, "end": 39}], "tags": ["CUPS"]}
+{"id": "pos-0160", "text": "Según el contrato (ES54-1337-0271-0186-1581-2999), todo en orden.", "spans": [{"entity": "IBAN", "start": 19, "end": 48}], "tags": ["IBAN"]}
+{"id": "pos-0161", "text": "Se cobra en la cuenta ES80 7067 5548 7350 6635 1676.", "spans": [{"entity": "IBAN", "start": 22, "end": 51}], "tags": ["IBAN"]}
+{"id": "pos-0162", "text": "Según el contrato (ES4659734812014172643662), todo en orden.", "spans": [{"entity": "IBAN", "start": 19, "end": 43}], "tags": ["IBAN"]}
+{"id": "pos-0163", "text": "Según el contrato (ES8390920824092204262837), todo en orden.", "spans": [{"entity": "IBAN", "start": 19, "end": 43}], "tags": ["IBAN"]}
+{"id": "pos-0164", "text": "Se cobra en la cuenta ES54-9506-0188-5598-7041-5178.", "spans": [{"entity": "IBAN", "start": 22, "end": 51}], "tags": ["IBAN"]}
+{"id": "pos-0165", "text": "Se cobra en la cuenta ES5633252695716378276082.", "spans": [{"entity": "IBAN", "start": 22, "end": 46}], "tags": ["IBAN"]}
+{"id": "pos-0166", "text": "Se cobra en la cuenta ES13-9612-1385-5160-7002-2386.", "spans": [{"entity": "IBAN", "start": 22, "end": 51}], "tags": ["IBAN"]}
+{"id": "pos-0167", "text": "Según el contrato (ES27 9534 3274 3965 5013 5100), todo en orden.", "spans": [{"entity": "IBAN", "start": 19, "end": 48}], "tags": ["IBAN"]}
+{"id": "pos-0168", "text": "Aquí lo tienes: ES4571711243973516585098", "spans": [{"entity": "IBAN", "start": 16, "end": 40}], "tags": ["IBAN"]}
+{"id": "pos-0169", "text": "Aquí lo tienes: ES39-0154-3161-1303-0225-0215", "spans": [{"entity": "IBAN", "start": 16, "end": 45}], "tags": ["IBAN"]}
+{"id": "pos-0170", "text": "IBAN de domiciliación: ES5651148294161834190823", "spans": [{"entity": "IBAN", "start": 23, "end": 47}], "tags": ["IBAN"]}
+{"id": "pos-0171", "text": "Según el contrato (ES31 1352 1222 7738 6378 7760), todo en orden.", "spans": [{"entity": "IBAN", "start": 19, "end": 48}], "tags": ["IBAN"]}
+{"id": "pos-0172", "text": "Dato solicitado: ES54-0542-4685-8442-4276-4129.", "spans": [{"entity": "IBAN", "start": 17, "end": 46}], "tags": ["IBAN"]}
+{"id": "pos-0173", "text": "Aquí lo tienes: ES37 4766 0471 3039 3605 5049", "spans": [{"entity": "IBAN", "start": 16, "end": 45}], "tags": ["IBAN"]}
+{"id": "pos-0174", "text": "Aquí lo tienes: ES44 7096 0564 1533 3879 2687", "spans": [{"entity": "IBAN", "start": 16, "end": 45}], "tags": ["IBAN"]}
+{"id": "pos-0175", "text": "Aquí lo tienes: ES6509964446819403720568", "spans": [{"entity": "IBAN", "start": 16, "end": 40}], "tags": ["IBAN"]}
+{"id": "pos-0176", "text": "IBAN de domiciliación: ES3466075689186516480788", "spans": [{"entity": "IBAN", "start": 23, "end": 47}], "tags": ["IBAN"]}
+{"id": "pos-0177", "text": "IBAN de domiciliación: ES6139622098427695397110", "spans": [{"entity": "IBAN", "start": 23, "end": 47}], "tags": ["IBAN"]}
+{"id": "pos-0178", "text": "Se cobra en la cuenta ES36-8976-0028-0422-0701-6929.", "spans": [{"entity": "IBAN", "start": 22, "end": 51}], "tags": ["IBAN"]}
+{"id": "pos-0179", "text": "Según el contrato (ES52 4278 2062 3744 3177 4664), todo en orden.", "spans": [{"entity": "IBAN", "start": 19, "end": 48}], "tags": ["IBAN"]}
+{"id": "pos-0180", "text": "IBAN de domiciliación: ES0431677792481415344796", "spans": [{"entity": "IBAN", "start": 23, "end": 47}], "tags": ["IBAN"]}
+{"id": "pos-0181", "text": "Aquí lo tienes: ES9152189903353212668692", "spans": [{"entity": "IBAN", "start": 16, "end": 40}], "tags": ["IBAN"]}
+{"id": "pos-0182", "text": "IBAN de domiciliación: ES73 1383 1294 4471 5029 5292", "spans": [{"entity": "IBAN", "start": 23, "end": 52}], "tags": ["IBAN"]}
+{"id": "pos-0183", "text": "Se cobra en la cuenta ES57 4256 5798 0337 1763 4526.", "spans": [{"entity": "IBAN", "start": 22, "end": 51}], "tags": ["IBAN"]}
+{"id": "pos-0184", "text": "Se cobra en la cuenta ES47-6450-1145-4894-6096-5845.", "spans": [{"entity": "IBAN", "start": 22, "end": 51}], "tags": ["IBAN"]}
+{"id": "pos-0185", "text": "Se cobra en la cuenta ES4774851481360133156040.", "spans": [{"entity": "IBAN", "start": 22, "end": 46}], "tags": ["IBAN"]}
+{"id": "pos-0186", "text": "Según el contrato (ES22-3781-9596-0010-1019-5444), todo en orden.", "spans": [{"entity": "IBAN", "start": 19, "end": 48}], "tags": ["IBAN"]}
+{"id": "pos-0187", "text": "Aquí lo tienes: ES6551575392381025490921", "spans": [{"entity": "IBAN", "start": 16, "end": 40}], "tags": ["IBAN"]}
+{"id": "pos-0188", "text": "Según el contrato (ES14-8904-9953-9914-2373-3697), todo en orden.", "spans": [{"entity": "IBAN", "start": 19, "end": 48}], "tags": ["IBAN"]}
+{"id": "pos-0189", "text": "Según el contrato (ES26 1685 4247 7444 8059 4980), todo en orden.", "spans": [{"entity": "IBAN", "start": 19, "end": 48}], "tags": ["IBAN"]}
+{"id": "pos-0190", "text": "Aquí lo tienes: ES40 5856 2528 1045 6186 3405", "spans": [{"entity": "IBAN", "start": 16, "end": 45}], "tags": ["IBAN"]}
+{"id": "pos-0191", "text": "Aquí lo tienes: ES4235750694112669814331", "spans": [{"entity": "IBAN", "start": 16, "end": 40}], "tags": ["IBAN"]}
+{"id": "pos-0192", "text": "Aquí lo tienes: ES90-1430-7477-4176-3886-9180", "spans": [{"entity": "IBAN", "start": 16, "end": 45}], "tags": ["IBAN"]}
+{"id": "pos-0193", "text": "Dato solicitado: ES51-4186-1340-1069-5631-4395.", "spans": [{"entity": "IBAN", "start": 17, "end": 46}], "tags": ["IBAN"]}
+{"id": "pos-0194", "text": "Dato solicitado: ES35-6180-7567-1081-7246-6412.", "spans": [{"entity": "IBAN", "start": 17, "end": 46}], "tags": ["IBAN"]}
+{"id": "pos-0195", "text": "IBAN de domiciliación: ES3828485258310257978176", "spans": [{"entity": "IBAN", "start": 23, "end": 47}], "tags": ["IBAN"]}
+{"id": "pos-0196", "text": "Según el contrato (ES58-7849-9961-4879-7855-7566), todo en orden.", "spans": [{"entity": "IBAN", "start": 19, "end": 48}], "tags": ["IBAN"]}
+{"id": "pos-0197", "text": "Se cobra en la cuenta ES69-5548-3670-3188-7853-1624.", "spans": [{"entity": "IBAN", "start": 22, "end": 51}], "tags": ["IBAN"]}
+{"id": "pos-0198", "text": "Dato solicitado: ES63-7177-4836-8240-3201-9172.", "spans": [{"entity": "IBAN", "start": 17, "end": 46}], "tags": ["IBAN"]}
+{"id": "pos-0199", "text": "IBAN de domiciliación: ES90-0357-5058-4707-7785-4579", "spans": [{"entity": "IBAN", "start": 23, "end": 52}], "tags": ["IBAN"]}
+{"id": "pos-0200", "text": "Puedes llamar al 799293832.", "spans": [{"entity": "PHONE", "start": 17, "end": 26}], "tags": ["PHONE"]}
+{"id": "pos-0201", "text": "Dato solicitado: 955143511.", "spans": [{"entity": "PHONE", "start": 17, "end": 26}], "tags": ["PHONE"]}
+{"id": "pos-0202", "text": "Móvil +34736674714, por la tarde.", "spans": [{"entity": "PHONE", "start": 6, "end": 18}], "tags": ["PHONE"]}
+{"id": "pos-0203", "text": "Dato solicitado: 624 528 771.", "spans": [{"entity": "PHONE", "start": 17, "end": 28}], "tags": ["PHONE"]}
+{"id": "pos-0204", "text": "Teléfono de contacto: 954 043 096", "spans": [{"entity": "PHONE", "start": 22, "end": 33}], "tags": ["PHONE"]}
+{"id": "pos-0205", "text": "Móvil 731 433 591, por la tarde.", "spans": [{"entity": "PHONE", "start": 6, "end": 17}], "tags": ["PHONE"]}
+{"id": "pos-0206", "text": "Aquí lo tienes: 924 957 441", "spans": [{"entity": "PHONE", "start": 16, "end": 27}], "tags": ["PHONE"]}
+{"id": "pos-0207", "text": "Móvil +34671252042, por la tarde.", "spans": [{"entity": "PHONE", "start": 6, "end": 18}], "tags": ["PHONE"]}
+{"id": "pos-0208", "text": "Dato solicitado: 926 26 95 83.", "spans": [{"entity": "PHONE", "start": 17, "end": 29}], "tags": ["PHONE"]}
+{"id": "pos-0209", "text": "Móvil 0034 912 710 528, por la tarde.", "spans": [{"entity": "PHONE", "start": 6, "end": 22}], "tags": ["PHONE"]}
+{"id": "pos-0210", "text": "Dato solicitado: 956 05 51 83.", "spans": [{"entity": "PHONE", "start": 17, "end": 29}], "tags": ["PHONE"]}
+{"id": "pos-0211", "text": "Puedes llamar al 917146555.", "spans": [{"entity": "PHONE", "start": 17, "end": 26}], "tags": ["PHONE"]}
+{"id": "pos-0212", "text": "Dato solicitado: 944 888 302.", "spans": [{"entity": "PHONE", "start": 17, "end": 28}], "tags": ["PHONE"]}
+{"id": "pos-0213", "text": "Teléfono de contacto: +34 959089823", "spans": [{"entity": "PHONE", "start": 22, "end": 35}], "tags": ["PHONE"]}
+{"id": "pos-0214", "text": "Teléfono de contacto: +34940590619", "spans": [{"entity": "PHONE", "start": 22, "end": 34}], "tags": ["PHONE"]}
+{"id": "pos-0215", "text": "Teléfono de contacto: 965 354 834", "spans": [{"entity": "PHONE", "start": 22, "end": 33}], "tags": ["PHONE"]}
+{"id": "pos-0216", "text": "Móvil +34 719955939, por la tarde.", "spans": [{"entity": "PHONE", "start": 6, "end": 19}], "tags": ["PHONE"]}
+{"id": "pos-0217", "text": "Teléfono de contacto: +34927036138", "spans": [{"entity": "PHONE", "start": 22, "end": 34}], "tags": ["PHONE"]}
+{"id": "pos-0218", "text": "Dato solicitado: 675 268 057.", "spans": [{"entity": "PHONE", "start": 17, "end": 28}], "tags": ["PHONE"]}
+{"id": "pos-0219", "text": "Aquí lo tienes: +34 683761253", "spans": [{"entity": "PHONE", "start": 16, "end": 29}], "tags": ["PHONE"]}
+{"id": "pos-0220", "text": "Aquí lo tienes: +34935753707", "spans": [{"entity": "PHONE", "start": 16, "end": 28}], "tags": ["PHONE"]}
+{"id": "pos-0221", "text": "Teléfono de contacto: 686277326", "spans": [{"entity": "PHONE", "start": 22, "end": 31}], "tags": ["PHONE"]}
+{"id": "pos-0222", "text": "Móvil 743 68 04 31, por la tarde.", "spans": [{"entity": "PHONE", "start": 6, "end": 18}], "tags": ["PHONE"]}
+{"id": "pos-0223", "text": "Puedes llamar al 927 26 14 22.", "spans": [{"entity": "PHONE", "start": 17, "end": 29}], "tags": ["PHONE"]}
+{"id": "pos-0224", "text": "Móvil 931657675, por la tarde.", "spans": [{"entity": "PHONE", "start": 6, "end": 15}], "tags": ["PHONE"]}
+{"id": "pos-0225", "text": "Según el contrato (915 818 858), todo en orden.", "spans": [{"entity": "PHONE", "start": 19, "end": 30}], "tags": ["PHONE"]}
+{"id": "pos-0226", "text": "Aquí lo tienes: 699 077 091", "spans": [{"entity": "PHONE", "start": 16, "end": 27}], "tags": ["PHONE"]}
+{"id": "pos-0227", "text": "Teléfono de contacto: 706016967", "spans": [{"entity": "PHONE", "start": 22, "end": 31}], "tags": ["PHONE"]}
+{"id": "pos-0228", "text": "Dato solicitado: 989 78 37 68.", "spans": [{"entity": "PHONE", "start": 17, "end": 29}], "tags": ["PHONE"]}
+{"id": "pos-0229", "text": "Aquí lo tienes: 0034 927 760 342", "spans": [{"entity": "PHONE", "start": 16, "end": 32}], "tags": ["PHONE"]}
+{"id": "pos-0230", "text": "Teléfono de contacto: +34 760268375", "spans": [{"entity": "PHONE", "start": 22, "end": 35}], "tags": ["PHONE"]}
+{"id": "pos-0231", "text": "Móvil 0034 654 773 337, por la tarde.", "spans": [{"entity": "PHONE", "start": 6, "end": 22}], "tags": ["PHONE"]}
+{"id": "pos-0232", "text": "Móvil 0034 976 304 461, por la tarde.", "spans": [{"entity": "PHONE", "start": 6, "end": 22}], "tags": ["PHONE"]}
+{"id": "pos-0233", "text": "Aquí lo tienes: 631782054", "spans": [{"entity": "PHONE", "start": 16, "end": 25}], "tags": ["PHONE"]}
+{"id": "pos-0234", "text": "Puedes llamar al 0034 959 153 216.", "spans": [{"entity": "PHONE", "start": 17, "end": 33}], "tags": ["PHONE"]}
+{"id": "pos-0235", "text": "Según el contrato (+34784431736), todo en orden.", "spans": [{"entity": "PHONE", "start": 19, "end": 31}], "tags": ["PHONE"]}
+{"id": "pos-0236", "text": "Dato solicitado: 672 55 56 51.", "spans": [{"entity": "PHONE", "start": 17, "end": 29}], "tags": ["PHONE"]}
+{"id": "pos-0237", "text": "Dato solicitado: 936 00 12 02.", "spans": [{"entity": "PHONE", "start": 17, "end": 29}], "tags": ["PHONE"]}
+{"id": "pos-0238", "text": "Dato solicitado: +34 989736766.", "spans": [{"entity": "PHONE", "start": 17, "end": 30}], "tags": ["PHONE"]}
+{"id": "pos-0239", "text": "Dato solicitado: +34797316489.", "spans": [{"entity": "PHONE", "start": 17, "end": 29}], "tags": ["PHONE"]}
+{"id": "pos-0240", "text": "Escríbele a ana@example.es.", "spans": [{"entity": "EMAIL", "start": 12, "end": 26}], "tags": ["EMAIL"]}
+{"id": "pos-0241", "text": "Aquí lo tienes: carmen@mail.example.net", "spans": [{"entity": "EMAIL", "start": 16, "end": 39}], "tags": ["EMAIL"]}
+{"id": "pos-0242", "text": "Notificaciones a <ana@example.com>", "spans": [{"entity": "EMAIL", "start": 18, "end": 33}], "tags": ["EMAIL"]}
+{"id": "pos-0243", "text": "Escríbele a ana@mail.example.net.", "spans": [{"entity": "EMAIL", "start": 12, "end": 32}], "tags": ["EMAIL"]}
+{"id": "pos-0244", "text": "Dato solicitado: info@example.com.", "spans": [{"entity": "EMAIL", "start": 17, "end": 33}], "tags": ["EMAIL"]}
+{"id": "pos-0245", "text": "Aquí lo tienes: carmen@correo.example.org", "spans": [{"entity": "EMAIL", "start": 16, "end": 41}], "tags": ["EMAIL"]}
+{"id": "pos-0246", "text": "Notificaciones a <luis@mail.example.net>", "spans": [{"entity": "EMAIL", "start": 18, "end": 39}], "tags": ["EMAIL"]}
+{"id": "pos-0247", "text": "Dato solicitado: admin@correo.example.org.", "spans": [{"entity": "EMAIL", "start": 17, "end": 41}], "tags": ["EMAIL"]}
+{"id": "pos-0248", "text": "Escríbele a carmen6@mail.example.net.", "spans": [{"entity": "EMAIL", "start": 12, "end": 36}], "tags": ["EMAIL"]}
+{"id": "pos-0249", "text": "Dato solicitado: luis@example.es.", "spans": [{"entity": "EMAIL", "start": 17, "end": 32}], "tags": ["EMAIL"]}
+{"id": "pos-0250", "text": "Escríbele a p.garcia@example.com.", "spans": [{"entity": "EMAIL", "start": 12, "end": 32}], "tags": ["EMAIL"]}
+{"id": "pos-0251", "text": "Según el contrato (admin36@example.es), todo en orden.", "spans": [{"entity": "EMAIL", "start": 19, "end": 37}], "tags": ["EMAIL"]}
+{"id": "pos-0252", "text": "Correo de facturación: p.garcia57@example.com", "spans": [{"entity": "EMAIL", "start": 23, "end": 45}], "tags": ["EMAIL"]}
+{"id": "pos-0253", "text": "Aquí lo tienes: carmen@correo.example.org", "spans": [{"entity": "EMAIL", "start": 16, "end": 41}], "tags": ["EMAIL"]}
+{"id": "pos-0254", "text": "Aquí lo tienes: carmen@correo.example.org", "spans": [{"entity": "EMAIL", "start": 16, "end": 41}], "tags": ["EMAIL"]}
+{"id": "pos-0255", "text": "Correo de facturación: ana@correo.example.org", "spans": [{"entity": "EMAIL", "start": 23, "end": 45}], "tags": ["EMAIL"]}
+{"id": "pos-0256", "text": "Escríbele a admin@example.com.", "spans": [{"entity": "EMAIL", "start": 12, "end": 29}], "tags": ["EMAIL"]}
+{"id": "pos-0257", "text": "Notificaciones a <luis@mail.example.net>", "spans": [{"entity": "EMAIL", "start": 18, "end": 39}], "tags": ["EMAIL"]}
+{"id": "pos-0258", "text": "Dato solicitado: info@mail.example.net.", "spans": [{"entity": "EMAIL", "start": 17, "end": 38}], "tags": ["EMAIL"]}
+{"id": "pos-0259", "text": "Según el contrato (marta@example.com), todo en orden.", "spans": [{"entity": "EMAIL", "start": 19, "end": 36}], "tags": ["EMAIL"]}
+{"id": "pos-0260", "text": "Aquí lo tienes: ana@example.es", "spans": [{"entity": "EMAIL", "start": 16, "end": 30}], "tags": ["EMAIL"]}
+{"id": "pos-0261", "text": "Notificaciones a <p.garcia@correo.example.org>", "spans": [{"entity": "EMAIL", "start": 18, "end": 45}], "tags": ["EMAIL"]}
+{"id": "pos-0262", "text": "Escríbele a ana89@example.es.", "spans": [{"entity": "EMAIL", "start": 12, "end": 28}], "tags": ["EMAIL"]}
+{"id": "pos-0263", "text": "Dato solicitado: info39@mail.example.net.", "spans": [{"entity": "EMAIL", "start": 17, "end": 40}], "tags": ["EMAIL"]}
+{"id": "pos-0264", "text": "Aquí lo tienes: luis@example.com", "spans": [{"entity": "EMAIL", "start": 16, "end": 32}], "tags": ["EMAIL"]}
+{"id": "pos-0265", "text": "Escríbele a ana@example.es.", "spans": [{"entity": "EMAIL", "start": 12, "end": 26}], "tags": ["EMAIL"]}
+{"id": "pos-0266", "text": "Escríbele a ana@mail.example.net.", "spans": [{"entity": "EMAIL", "start": 12, "end": 32}], "tags": ["EMAIL"]}
+{"id": "pos-0267", "text": "Dato solicitado: luis@example.es.", "spans": [{"entity": "EMAIL", "start": 17, "end": 32}], "tags": ["EMAIL"]}
+{"id": "pos-0268", "text": "Dato solicitado: p.garcia4@example.es.", "spans": [{"entity": "EMAIL", "start": 17, "end": 37}], "tags": ["EMAIL"]}
+{"id": "pos-0269", "text": "Notificaciones a <jose.m@example.es>", "spans": [{"entity": "EMAIL", "start": 18, "end": 35}], "tags": ["EMAIL"]}
+{"id": "pos-0270", "text": "Escríbele a carmen@correo.example.org.", "spans": [{"entity": "EMAIL", "start": 12, "end": 37}], "tags": ["EMAIL"]}
+{"id": "pos-0271", "text": "Dato solicitado: ana@example.com.", "spans": [{"entity": "EMAIL", "start": 17, "end": 32}], "tags": ["EMAIL"]}
+{"id": "pos-0272", "text": "Escríbele a ana@mail.example.net.", "spans": [{"entity": "EMAIL", "start": 12, "end": 32}], "tags": ["EMAIL"]}
+{"id": "pos-0273", "text": "Escríbele a ana42@correo.example.org.", "spans": [{"entity": "EMAIL", "start": 12, "end": 36}], "tags": ["EMAIL"]}
+{"id": "pos-0274", "text": "Según el contrato (marta@example.es), todo en orden.", "spans": [{"entity": "EMAIL", "start": 19, "end": 35}], "tags": ["EMAIL"]}
+{"id": "pos-0275", "text": "Dato solicitado: luis@correo.example.org.", "spans": [{"entity": "EMAIL", "start": 17, "end": 40}], "tags": ["EMAIL"]}
+{"id": "pos-0276", "text": "Dato solicitado: luis@example.es.", "spans": [{"entity": "EMAIL", "start": 17, "end": 32}], "tags": ["EMAIL"]}
+{"id": "pos-0277", "text": "Según el contrato (carmen25@example.com), todo en orden.", "spans": [{"entity": "EMAIL", "start": 19, "end": 39}], "tags": ["EMAIL"]}
+{"id": "pos-0278", "text": "Según el contrato (luis91@correo.example.org), todo en orden.", "spans": [{"entity": "EMAIL", "start": 19, "end": 44}], "tags": ["EMAIL"]}
+{"id": "pos-0279", "text": "Dato solicitado: ana@example.es.", "spans": [{"entity": "EMAIL", "start": 17, "end": 31}], "tags": ["EMAIL"]}
+{"id": "multi-0280", "text": "Titular con DNI 83271633h, teléfono +34710029492 y correo carmen@example.es.", "spans": [{"entity": "DNI", "start": 16, "end": 25}, {"entity": "PHONE", "start": 36, "end": 48}, {"entity": "EMAIL", "start": 58, "end": 75}], "tags": ["multi"]}
+{"id": "multi-0281", "text": "Titular con DNI 13577210-B, teléfono +34945799961 y correo jose.m@example.com.", "spans": [{"entity": "DNI", "start": 16, "end": 26}, {"entity": "PHONE", "start": 37, "end": 49}, {"entity": "EMAIL", "start": 59, "end": 77}], "tags": ["multi"]}
+{"id": "multi-0282", "text": "Titular con DNI 21111687 X, teléfono 0034 740 156 721 y correo luis23@example.com.", "spans": [{"entity": "DNI", "start": 16, "end": 26}, {"entity": "PHONE", "start": 37, "end": 53}, {"entity": "EMAIL", "start": 63, "end": 81}], "tags": ["multi"]}
+{"id": "multi-0283", "text": "Titular con DNI 16844558W, teléfono 0034 951 957 083 y correo ana95@example.es.", "spans": [{"entity": "DNI", "start": 16, "end": 25}, {"entity": "PHONE", "start": 36, "end": 52}, {"entity": "EMAIL", "start": 62, "end": 78}], "tags": ["multi"]}
+{"id": "multi-0284", "text": "Titular con DNI 39491190 Y, teléfono +34 778499204 y correo carmen@example.com.", "spans": [{"entity": "DNI", "start": 16, "end": 26}, {"entity": "PHONE", "start": 37, "end": 50}, {"entity": "EMAIL", "start": 60, "end": 78}], "tags": ["multi"]}
+{"id": "multi-0285", "text": "Titular con DNI 35019196 V, teléfono 634 68 42 03 y correo ana@mail.example.net.", "spans": [{"entity": "DNI", "start": 16, "end": 26}, {"entity": "PHONE", "start": 37, "end": 49}, {"entity": "EMAIL", "start": 59, "end": 79}], "tags": ["multi"]}
+{"id": "multi-0286", "text": "Contrato del ES0031249770533656VP cobrado en ES3500110875153070015379.", "spans": [{"entity": "CUPS", "start": 13, "end": 33}, {"entity": "IBAN", "start": 45, "end": 69}], "tags": ["multi"]}
+{"id": "multi-0287", "text": "Contrato del ES0021172717224599WS cobrado en ES36 9045 2931 7231 3900 2644.", "spans": [{"entity": "CUPS", "start": 13, "end": 33}, {"entity": "IBAN", "start": 45, "end": 74}], "tags": ["multi"]}
+{"id": "multi-0288", "text": "Contrato del ES0230818695360661SN cobrado en ES8824965679189517946432.", "spans": [{"entity": "CUPS", "start": 13, "end": 33}, {"entity": "IBAN", "start": 45, "end": 69}], "tags": ["multi"]}
+{"id": "multi-0289", "text": "Contrato del ES0230077257550900FG cobrado en ES09-3034-5493-2952-9750-7773.", "spans": [{"entity": "CUPS", "start": 13, "end": 33}, {"entity": "IBAN", "start": 45, "end": 74}], "tags": ["multi"]}
+{"id": "multi-0290", "text": "Contrato del ES 0031 0514 3815 9641 GR cobrado en ES1134075122378085690363.", "spans": [{"entity": "CUPS", "start": 13, "end": 38}, {"entity": "IBAN", "start": 50, "end": 74}], "tags": ["multi"]}
+{"id": "multi-0291", "text": "Contrato del ES 0031 4626 8572 1305 HR cobrado en ES8461676505212651703369.", "spans": [{"entity": "CUPS", "start": 13, "end": 38}, {"entity": "IBAN", "start": 50, "end": 74}], "tags": ["multi"]}
+{"id": "multi-0292", "text": "Empresa E-38648234 con contacto admin69@correo.example.org.", "spans": [{"entity": "CIF", "start": 8, "end": 18}, {"entity": "EMAIL", "start": 32, "end": 58}], "tags": ["multi"]}
+{"id": "multi-0293", "text": "Empresa E27556034 con contacto admin@example.com.", "spans": [{"entity": "CIF", "start": 8, "end": 17}, {"entity": "EMAIL", "start": 31, "end": 48}], "tags": ["multi"]}
+{"id": "multi-0294", "text": "Empresa B-96131784 con contacto p.garcia@example.com.", "spans": [{"entity": "CIF", "start": 8, "end": 18}, {"entity": "EMAIL", "start": 32, "end": 52}], "tags": ["multi"]}
+{"id": "multi-0295", "text": "Empresa E91884783 con contacto info98@example.es.", "spans": [{"entity": "CIF", "start": 8, "end": 17}, {"entity": "EMAIL", "start": 31, "end": 48}], "tags": ["multi"]}
+{"id": "multi-0296", "text": "Empresa E39598933 con contacto marta@mail.example.net.", "spans": [{"entity": "CIF", "start": 8, "end": 17}, {"entity": "EMAIL", "start": 31, "end": 53}], "tags": ["multi"]}
+{"id": "multi-0297", "text": "Empresa A95117909 con contacto p.garcia@mail.example.net.", "spans": [{"entity": "CIF", "start": 8, "end": 17}, {"entity": "EMAIL", "start": 31, "end": 56}], "tags": ["multi"]}
+{"id": "multi-0298", "text": "NIE Y2144613S, móvil 949 99 95 96.", "spans": [{"entity": "NIE", "start": 4, "end": 13}, {"entity": "PHONE", "start": 21, "end": 33}], "tags": ["multi"]}
+{"id": "multi-0299", "text": "NIE Y-6205548-R, móvil +34742238616.", "spans": [{"entity": "NIE", "start": 4, "end": 15}, {"entity": "PHONE", "start": 23, "end": 35}], "tags": ["multi"]}
+{"id": "multi-0300", "text": "NIE x5896649r, móvil 0034 671 353 493.", "spans": [{"entity": "NIE", "start": 4, "end": 13}, {"entity": "PHONE", "start": 21, "end": 37}], "tags": ["multi"]}
+{"id": "multi-0301", "text": "NIE Z-6367800-W, móvil +34 735964852.", "spans": [{"entity": "NIE", "start": 4, "end": 15}, {"entity": "PHONE", "start": 23, "end": 36}], "tags": ["multi"]}
+{"id": "multi-0302", "text": "NIE Z-8188120-X, móvil +34 929711005.", "spans": [{"entity": "NIE", "start": 4, "end": 15}, {"entity": "PHONE", "start": 23, "end": 36}], "tags": ["multi"]}
+{"id": "multi-0303", "text": "NIE x4900751a, móvil 939 30 92 41.", "spans": [{"entity": "NIE", "start": 4, "end": 13}, {"entity": "PHONE", "start": 21, "end": 33}], "tags": ["multi"]}
+{"id": "multi-0304", "text": "80405744K / ES 0230 8607 1964 6783 MD / ES8684531453990254412117", "spans": [{"entity": "DNI", "start": 0, "end": 9}, {"entity": "CUPS", "start": 12, "end": 37}, {"entity": "IBAN", "start": 40, "end": 64}], "tags": ["multi"]}
+{"id": "multi-0305", "text": "05545892 V / ES0031204687901125TB / ES0557897948436402671868", "spans": [{"entity": "DNI", "start": 0, "end": 10}, {"entity": "CUPS", "start": 13, "end": 33}, {"entity": "IBAN", "start": 36, "end": 60}], "tags": ["multi"]}
+{"id": "multi-0306", "text": "16859690 T / ES 0021-748991979510-BM / ES8554659865218461957348", "spans": [{"entity": "DNI", "start": 0, "end": 10}, {"entity": "CUPS", "start": 13, "end": 36}, {"entity": "IBAN", "start": 39, "end": 63}], "tags": ["multi"]}
+{"id": "multi-0307", "text": "32785381P / ES 0390-634769860401-QW / ES58 8612 4157 4643 8903 2706", "spans": [{"entity": "DNI", "start": 0, "end": 9}, {"entity": "CUPS", "start": 12, "end": 35}, {"entity": "IBAN", "start": 38, "end": 67}], "tags": ["multi"]}
+{"id": "multi-0308", "text": "83419032x / ES0021927243298968XE0F / ES55 7036 4270 2757 5540 8195", "spans": [{"entity": "DNI", "start": 0, "end": 9}, {"entity": "CUPS", "start": 12, "end": 34}, {"entity": "IBAN", "start": 37, "end": 66}], "tags": ["multi"]}
+{"id": "multi-0309", "text": "73929239V / ES0021317090574719AH / ES87 6831 4985 9509 3423 0405", "spans": [{"entity": "DNI", "start": 0, "end": 9}, {"entity": "CUPS", "start": 12, "end": 32}, {"entity": "IBAN", "start": 35, "end": 64}], "tags": ["multi"]}
+{"id": "neg-0310", "text": "Factura F2026-418735 por 339,28 €.", "spans": [], "tags": ["clean", "invoice"]}
+{"id": "neg-0311", "text": "Factura F2026-463121 por 95,77 €.", "spans": [], "tags": ["clean", "invoice"]}
+{"id": "neg-0312", "text": "Factura F2026-926270 por 67,17 €.", "spans": [], "tags": ["clean", "invoice"]}
+{"id": "neg-0313", "text": "Factura F2026-744651 por 106,29 €.", "spans": [], "tags": ["clean", "invoice"]}
+{"id": "neg-0314", "text": "Factura F2026-257908 por 63,73 €.", "spans": [], "tags": ["clean", "invoice"]}
+{"id": "neg-0315", "text": "Factura F2026-621841 por 194,54 €.", "spans": [], "tags": ["clean", "invoice"]}
+{"id": "neg-0316", "text": "Factura F2026-860802 por 397,22 €.", "spans": [], "tags": ["clean", "invoice"]}
+{"id": "neg-0317", "text": "Factura F2026-324565 por 21,54 €.", "spans": [], "tags": ["clean", "invoice"]}
+{"id": "neg-0318", "text": "Contrato 744253120141 activo desde 2025.", "spans": [], "tags": ["clean", "contract"]}
+{"id": "neg-0319", "text": "Contrato 794321445653 activo desde 2025.", "spans": [], "tags": ["clean", "contract"]}
+{"id": "neg-0320", "text": "Contrato 782328377485 activo desde 2025.", "spans": [], "tags": ["clean", "contract"]}
+{"id": "neg-0321", "text": "Contrato 612282228498 activo desde 2025.", "spans": [], "tags": ["clean", "contract"]}
+{"id": "neg-0322", "text": "Contrato 673046523903 activo desde 2025.", "spans": [], "tags": ["clean", "contract"]}
+{"id": "neg-0323", "text": "Contrato 890855479084 activo desde 2025.", "spans": [], "tags": ["clean", "contract"]}
+{"id": "neg-0324", "text": "Contrato 843383990841 activo desde 2025.", "spans": [], "tags": ["clean", "contract"]}
+{"id": "neg-0325", "text": "Contrato 944132076536 activo desde 2025.", "spans": [], "tags": ["clean", "contract"]}
+{"id": "neg-0326", "text": "Consumo de 343 kWh del 01/07/2026.", "spans": [], "tags": ["clean", "consumption"]}
+{"id": "neg-0327", "text": "Consumo de 130 kWh del 01/05/2026.", "spans": [], "tags": ["clean", "consumption"]}
+{"id": "neg-0328", "text": "Consumo de 620 kWh del 01/07/2026.", "spans": [], "tags": ["clean", "consumption"]}
+{"id": "neg-0329", "text": "Consumo de 881 kWh del 01/02/2026.", "spans": [], "tags": ["clean", "consumption"]}
+{"id": "neg-0330", "text": "Consumo de 571 kWh del 01/05/2026.", "spans": [], "tags": ["clean", "consumption"]}
+{"id": "neg-0331", "text": "Consumo de 119 kWh del 01/05/2026.", "spans": [], "tags": ["clean", "consumption"]}
+{"id": "neg-0332", "text": "Consumo de 160 kWh del 01/05/2026.", "spans": [], "tags": ["clean", "consumption"]}
+{"id": "neg-0333", "text": "Consumo de 468 kWh del 01/01/2026.", "spans": [], "tags": ["clean", "consumption"]}
+{"id": "neg-0334", "text": "Potencia contratada: 8,54 kW.", "spans": [], "tags": ["clean", "power"]}
+{"id": "neg-0335", "text": "Potencia contratada: 4,68 kW.", "spans": [], "tags": ["clean", "power"]}
+{"id": "neg-0336", "text": "Potencia contratada: 3,73 kW.", "spans": [], "tags": ["clean", "power"]}
+{"id": "neg-0337", "text": "Potencia contratada: 7,31 kW.", "spans": [], "tags": ["clean", "power"]}
+{"id": "neg-0338", "text": "Potencia contratada: 14,61 kW.", "spans": [], "tags": ["clean", "power"]}
+{"id": "neg-0339", "text": "Potencia contratada: 14,75 kW.", "spans": [], "tags": ["clean", "power"]}
+{"id": "neg-0340", "text": "Potencia contratada: 11,11 kW.", "spans": [], "tags": ["clean", "power"]}
+{"id": "neg-0341", "text": "Potencia contratada: 14,50 kW.", "spans": [], "tags": ["clean", "power"]}
+{"id": "neg-0342", "text": "Precio del término de energía: 0,602133 €/kWh.", "spans": [], "tags": ["clean", "price"]}
+{"id": "neg-0343", "text": "Precio del término de energía: 0,111454 €/kWh.", "spans": [], "tags": ["clean", "price"]}
+{"id": "neg-0344", "text": "Precio del término de energía: 0,945997 €/kWh.", "spans": [], "tags": ["clean", "price"]}
+{"id": "neg-0345", "text": "Precio del término de energía: 0,181647 €/kWh.", "spans": [], "tags": ["clean", "price"]}
+{"id": "neg-0346", "text": "Precio del término de energía: 0,330869 €/kWh.", "spans": [], "tags": ["clean", "price"]}
+{"id": "neg-0347", "text": "Precio del término de energía: 0,432984 €/kWh.", "spans": [], "tags": ["clean", "price"]}
+{"id": "neg-0348", "text": "Precio del término de energía: 0,446537 €/kWh.", "spans": [], "tags": ["clean", "price"]}
+{"id": "neg-0349", "text": "Precio del término de energía: 0,050062 €/kWh.", "spans": [], "tags": ["clean", "price"]}
+{"id": "neg-0350", "text": "Importe total: 1.139,14 €.", "spans": [], "tags": ["clean", "amount"]}
+{"id": "neg-0351", "text": "Importe total: 2.232,50 €.", "spans": [], "tags": ["clean", "amount"]}
+{"id": "neg-0352", "text": "Importe total: 2.783,26 €.", "spans": [], "tags": ["clean", "amount"]}
+{"id": "neg-0353", "text": "Importe total: 4.368,76 €.", "spans": [], "tags": ["clean", "amount"]}
+{"id": "neg-0354", "text": "Importe total: 5.807,61 €.", "spans": [], "tags": ["clean", "amount"]}
+{"id": "neg-0355", "text": "Importe total: 4.420,77 €.", "spans": [], "tags": ["clean", "amount"]}
+{"id": "neg-0356", "text": "Importe total: 5.165,57 €.", "spans": [], "tags": ["clean", "amount"]}
+{"id": "neg-0357", "text": "Importe total: 3.854,76 €.", "spans": [], "tags": ["clean", "amount"]}
+{"id": "neg-0358", "text": "Código postal 67763, provincia de León.", "spans": [], "tags": ["clean", "postcode"]}
+{"id": "neg-0359", "text": "Código postal 44881, provincia de León.", "spans": [], "tags": ["clean", "postcode"]}
+{"id": "neg-0360", "text": "Código postal 02393, provincia de León.", "spans": [], "tags": ["clean", "postcode"]}
+{"id": "neg-0361", "text": "Código postal 51863, provincia de León.", "spans": [], "tags": ["clean", "postcode"]}
+{"id": "neg-0362", "text": "Código postal 54464, provincia de León.", "spans": [], "tags": ["clean", "postcode"]}
+{"id": "neg-0363", "text": "Código postal 43329, provincia de León.", "spans": [], "tags": ["clean", "postcode"]}
+{"id": "neg-0364", "text": "Código postal 43030, provincia de León.", "spans": [], "tags": ["clean", "postcode"]}
+{"id": "neg-0365", "text": "Código postal 49417, provincia de León.", "spans": [], "tags": ["clean", "postcode"]}
+{"id": "neg-0366", "text": "Lectura del contador: 357207 (estimada).", "spans": [], "tags": ["clean", "meter"]}
+{"id": "neg-0367", "text": "Lectura del contador: 101362 (estimada).", "spans": [], "tags": ["clean", "meter"]}
+{"id": "neg-0368", "text": "Lectura del contador: 703046 (estimada).", "spans": [], "tags": ["clean", "meter"]}
+{"id": "neg-0369", "text": "Lectura del contador: 186694 (estimada).", "spans": [], "tags": ["clean", "meter"]}
+{"id": "neg-0370", "text": "Lectura del contador: 155363 (estimada).", "spans": [], "tags": ["clean", "meter"]}
+{"id": "neg-0371", "text": "Lectura del contador: 549264 (estimada).", "spans": [], "tags": ["clean", "meter"]}
+{"id": "neg-0372", "text": "Lectura del contador: 088621 (estimada).", "spans": [], "tags": ["clean", "meter"]}
+{"id": "neg-0373", "text": "Lectura del contador: 547712 (estimada).", "spans": [], "tags": ["clean", "meter"]}
+{"id": "neg-0374", "text": "Atención al cliente: 800 746 221.", "spans": [], "tags": ["clean", "service_line"]}
+{"id": "neg-0375", "text": "Atención al cliente: 900 229 858.", "spans": [], "tags": ["clean", "service_line"]}
+{"id": "neg-0376", "text": "Atención al cliente: 800 895 108.", "spans": [], "tags": ["clean", "service_line"]}
+{"id": "neg-0377", "text": "Atención al cliente: 800 283 259.", "spans": [], "tags": ["clean", "service_line"]}
+{"id": "neg-0378", "text": "Atención al cliente: 901 893 549.", "spans": [], "tags": ["clean", "service_line"]}
+{"id": "neg-0379", "text": "Atención al cliente: 900 465 258.", "spans": [], "tags": ["clean", "service_line"]}
+{"id": "neg-0380", "text": "Atención al cliente: 900 243 631.", "spans": [], "tags": ["clean", "service_line"]}
+{"id": "neg-0381", "text": "Atención al cliente: 800 476 842.", "spans": [], "tags": ["clean", "service_line"]}
+{"id": "neg-0382", "text": "Lote 8915881819 enviado.", "spans": [], "tags": ["clean", "long_reference"]}
+{"id": "neg-0383", "text": "Lote 6637711729 enviado.", "spans": [], "tags": ["clean", "long_reference"]}
+{"id": "neg-0384", "text": "Lote 8256493354 enviado.", "spans": [], "tags": ["clean", "long_reference"]}
+{"id": "neg-0385", "text": "Lote 8562073374 enviado.", "spans": [], "tags": ["clean", "long_reference"]}
+{"id": "neg-0386", "text": "Lote 8926029325 enviado.", "spans": [], "tags": ["clean", "long_reference"]}
+{"id": "neg-0387", "text": "Lote 7851534828 enviado.", "spans": [], "tags": ["clean", "long_reference"]}
+{"id": "neg-0388", "text": "Lote 9464289429 enviado.", "spans": [], "tags": ["clean", "long_reference"]}
+{"id": "neg-0389", "text": "Lote 9338366202 enviado.", "spans": [], "tags": ["clean", "long_reference"]}
+{"id": "neg-0390", "text": "Pedido ES-2026-292002 recibido.", "spans": [], "tags": ["clean", "order"]}
+{"id": "neg-0391", "text": "Pedido ES-2026-997815 recibido.", "spans": [], "tags": ["clean", "order"]}
+{"id": "neg-0392", "text": "Pedido ES-2026-478504 recibido.", "spans": [], "tags": ["clean", "order"]}
+{"id": "neg-0393", "text": "Pedido ES-2026-210377 recibido.", "spans": [], "tags": ["clean", "order"]}
+{"id": "neg-0394", "text": "Pedido ES-2026-859739 recibido.", "spans": [], "tags": ["clean", "order"]}
+{"id": "neg-0395", "text": "Pedido ES-2026-271001 recibido.", "spans": [], "tags": ["clean", "order"]}
+{"id": "neg-0396", "text": "Pedido ES-2026-715846 recibido.", "spans": [], "tags": ["clean", "order"]}
+{"id": "neg-0397", "text": "Pedido ES-2026-835040 recibido.", "spans": [], "tags": ["clean", "order"]}
+{"id": "neg-0398", "text": "El documento 61872524T no es válido.", "spans": [], "tags": ["clean", "invalid_dni"]}
+{"id": "neg-0399", "text": "El documento 68630374H no es válido.", "spans": [], "tags": ["clean", "invalid_dni"]}
+{"id": "neg-0400", "text": "El documento 45381059V no es válido.", "spans": [], "tags": ["clean", "invalid_dni"]}
+{"id": "neg-0401", "text": "El documento 13417031F no es válido.", "spans": [], "tags": ["clean", "invalid_dni"]}
+{"id": "neg-0402", "text": "El documento 62493279J no es válido.", "spans": [], "tags": ["clean", "invalid_dni"]}
+{"id": "neg-0403", "text": "El documento 03085763Y no es válido.", "spans": [], "tags": ["clean", "invalid_dni"]}
+{"id": "neg-0404", "text": "El documento 75578970M no es válido.", "spans": [], "tags": ["clean", "invalid_dni"]}
+{"id": "neg-0405", "text": "El documento 85241324V no es válido.", "spans": [], "tags": ["clean", "invalid_dni"]}
+{"id": "neg-0406", "text": "Tarifa 2.0TD con 2 periodos y P1 de 5 kW.", "spans": [], "tags": ["clean", "tariff"]}
+{"id": "neg-0407", "text": "Tarifa 2.0TD con 2 periodos y P1 de 8 kW.", "spans": [], "tags": ["clean", "tariff"]}
+{"id": "neg-0408", "text": "Tarifa 2.0TD con 3 periodos y P1 de 7 kW.", "spans": [], "tags": ["clean", "tariff"]}
+{"id": "neg-0409", "text": "Tarifa 2.0TD con 2 periodos y P1 de 5 kW.", "spans": [], "tags": ["clean", "tariff"]}
+{"id": "neg-0410", "text": "Tarifa 2.0TD con 2 periodos y P1 de 5 kW.", "spans": [], "tags": ["clean", "tariff"]}
+{"id": "neg-0411", "text": "Tarifa 2.0TD con 2 periodos y P1 de 5 kW.", "spans": [], "tags": ["clean", "tariff"]}
+{"id": "neg-0412", "text": "Tarifa 2.0TD con 3 periodos y P1 de 6 kW.", "spans": [], "tags": ["clean", "tariff"]}
+{"id": "neg-0413", "text": "Tarifa 2.0TD con 2 periodos y P1 de 6 kW.", "spans": [], "tags": ["clean", "tariff"]}
+{"id": "neg-0414", "text": "Referencia de pago 755405373.", "spans": [], "tags": ["clean", "phone_lookalike"]}
+{"id": "neg-0415", "text": "Referencia de pago 940024094.", "spans": [], "tags": ["clean", "phone_lookalike"]}
+{"id": "neg-0416", "text": "Referencia de pago 807411397.", "spans": [], "tags": ["clean", "phone_lookalike"]}
+{"id": "neg-0417", "text": "Referencia de pago 815050171.", "spans": [], "tags": ["clean", "phone_lookalike"]}
+{"id": "neg-0418", "text": "Referencia de pago 817659014.", "spans": [], "tags": ["clean", "phone_lookalike"]}
+{"id": "neg-0419", "text": "Referencia de pago 894255269.", "spans": [], "tags": ["clean", "phone_lookalike"]}
+{"id": "neg-0420", "text": "Referencia de pago 816837083.", "spans": [], "tags": ["clean", "phone_lookalike"]}
+{"id": "neg-0421", "text": "Referencia de pago 948828572.", "spans": [], "tags": ["clean", "phone_lookalike"]}
+{"id": "gap-0422", "text": "El dato es 9 9 5 8 4 7 0 2 S.", "spans": [{"entity": "DNI", "start": 11, "end": 28}], "tags": ["gap", "spaced_digits"]}
+{"id": "gap-0423", "text": "El dato es 6 5 4 3 2 4 5 1 G.", "spans": [{"entity": "DNI", "start": 11, "end": 28}], "tags": ["gap", "spaced_digits"]}
+{"id": "gap-0424", "text": "El dato es 5 5 7 6 0 4 9 6 D.", "spans": [{"entity": "DNI", "start": 11, "end": 28}], "tags": ["gap", "spaced_digits"]}
+{"id": "gap-0425", "text": "El dato es 4 2 7 7 5 1 5 1 G.", "spans": [{"entity": "DNI", "start": 11, "end": 28}], "tags": ["gap", "spaced_digits"]}
+{"id": "gap-0426", "text": "El dato es siete cuatro siete dos siete siete ocho cinco nueve.", "spans": [{"entity": "PHONE", "start": 11, "end": 62}], "tags": ["gap", "spelled_digits"]}
+{"id": "gap-0427", "text": "El dato es nueve cuatro dos dos seis nueve cinco uno ocho.", "spans": [{"entity": "PHONE", "start": 11, "end": 57}], "tags": ["gap", "spelled_digits"]}
+{"id": "gap-0428", "text": "El dato es nueve seis cero ocho cuatro siete dos tres ocho.", "spans": [{"entity": "PHONE", "start": 11, "end": 58}], "tags": ["gap", "spelled_digits"]}
+{"id": "gap-0429", "text": "El dato es seis cinco cinco tres cuatro tres uno dos cinco.", "spans": [{"entity": "PHONE", "start": 11, "end": 58}], "tags": ["gap", "spelled_digits"]}
+{"id": "gap-0430", "text": "El dato es ES43.5902.2297.7977.9765.6554.", "spans": [{"entity": "IBAN", "start": 11, "end": 40}], "tags": ["gap", "dotted_iban"]}
+{"id": "gap-0431", "text": "El dato es ES05.7225.6721.1287.8701.2502.", "spans": [{"entity": "IBAN", "start": 11, "end": 40}], "tags": ["gap", "dotted_iban"]}
+{"id": "gap-0432", "text": "El dato es ES12.9933.5177.7268.7456.5001.", "spans": [{"entity": "IBAN", "start": 11, "end": 40}], "tags": ["gap", "dotted_iban"]}
+{"id": "gap-0433", "text": "El dato es ES75.8539.7699.0481.1911.2799.", "spans": [{"entity": "IBAN", "start": 11, "end": 40}], "tags": ["gap", "dotted_iban"]}
+{"id": "gap-0434", "text": "El dato es X.1531130.C.", "spans": [{"entity": "NIE", "start": 11, "end": 22}], "tags": ["gap", "dotted_nie"]}
+{"id": "gap-0435", "text": "El dato es Y.7178656.W.", "spans": [{"entity": "NIE", "start": 11, "end": 22}], "tags": ["gap", "dotted_nie"]}
+{"id": "gap-0436", "text": "El dato es X.0066233.Q.", "spans": [{"entity": "NIE", "start": 11, "end": 22}], "tags": ["gap", "dotted_nie"]}
+{"id": "gap-0437", "text": "El dato es Y.5512720.W.", "spans": [{"entity": "NIE", "start": 11, "end": 22}], "tags": ["gap", "dotted_nie"]}
+{"id": "gap-0438", "text": "El dato es jose [punto] m [arroba] example [punto] com.", "spans": [{"entity": "EMAIL", "start": 11, "end": 54}], "tags": ["gap", "obfuscated_email"]}
+{"id": "gap-0439", "text": "El dato es marta [arroba] correo [punto] example [punto] org.", "spans": [{"entity": "EMAIL", "start": 11, "end": 60}], "tags": ["gap", "obfuscated_email"]}
+{"id": "gap-0440", "text": "El dato es ana [arroba] mail [punto] example [punto] net.", "spans": [{"entity": "EMAIL", "start": 11, "end": 56}], "tags": ["gap", "obfuscated_email"]}
+{"id": "gap-0441", "text": "El dato es p [punto] garcia [arroba] correo [punto] example [punto] org.", "spans": [{"entity": "EMAIL", "start": 11, "end": 71}], "tags": ["gap", "obfuscated_email"]}

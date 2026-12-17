@@ -1,0 +1,6 @@
+.git
+.venv
+.env
+labs
+GUIA.md
+**/__pycache__

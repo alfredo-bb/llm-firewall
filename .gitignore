@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.env
+.coverage
+.*_cache/
+dist/
+# Personal learning material, not part of the public project
+/GUIA.md
+/labs/
