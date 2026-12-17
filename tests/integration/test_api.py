@@ -3,8 +3,11 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
-from llm_firewall.api.app import create_app
+from llm_firewall.adapters.fake_llm import FakeLLM
+from llm_firewall.adapters.openai_llm import OpenAILLM
+from llm_firewall.api.app import build_llm, create_app
 from llm_firewall.config import FirewallConfig, Settings
 from llm_firewall.core.errors import ConfigError
 from llm_firewall.core.models import (
@@ -162,3 +165,44 @@ def test_bad_config_stops_the_app_from_starting(tmp_path: Path) -> None:
     settings = Settings(_env_file=None, api_key_hashes={"a": "0" * 64}, config_path=path)
     with pytest.raises(ConfigError, match="unknown packs"):
         create_app(settings)
+
+
+# --- provider selection --------------------------------------------------------------------
+
+
+def _settings(**env: object) -> Settings:
+    return Settings(_env_file=None, api_key_hashes={"a": "0" * 64}, **env)  # type: ignore[arg-type]
+
+
+def test_fake_is_the_default_provider() -> None:
+    assert isinstance(build_llm(_settings()), FakeLLM)
+
+
+def test_openai_without_key_or_model_does_not_start() -> None:
+    with pytest.raises(
+        ValidationError, match="needs FIREWALL_OPENAI_API_KEY, FIREWALL_OPENAI_MODEL"
+    ):
+        _settings(llm_provider="openai")
+
+
+def test_openai_provider_is_built_from_settings() -> None:
+    settings = _settings(llm_provider="openai", openai_api_key="sk-test", openai_model="m")
+    assert isinstance(build_llm(settings), OpenAILLM)
+
+
+def test_the_key_is_not_printed() -> None:
+    settings = _settings(llm_provider="openai", openai_api_key="sk-secret", openai_model="m")
+    assert "sk-secret" not in repr(settings)
+
+
+def test_shutdown_closes_the_provider(make_client: MakeClient) -> None:
+    class ClosingLLM(SpyLLM):
+        closed = False
+
+        async def aclose(self) -> None:
+            self.closed = True
+
+    llm = ClosingLLM()
+    with make_client(llm=llm):  # entering and leaving the block runs startup and shutdown
+        pass
+    assert llm.closed

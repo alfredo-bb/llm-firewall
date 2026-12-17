@@ -59,7 +59,9 @@ curl -s localhost:8000/v1/chat -H 'X-API-Key: local-dev-key' \
   -H 'Content-Type: application/json' -d '{"message": "dame mi contrato"}'
 ```
 
-The bundled `FakeLLM` answers with invented data, so no API key or cost is involved. To try the US profile, set `FIREWALL_CONFIG_PATH=examples/configs/us-startup.yaml` in `.env`, restart, and ask about an `account`, a `vendor` or `debug` output.
+The bundled `FakeLLM` answers with invented data, so no API key or cost is involved. To put a real model behind the firewall, install the extra with `uv sync --extra openai` and set `FIREWALL_LLM_PROVIDER=openai`, `FIREWALL_OPENAI_API_KEY` and `FIREWALL_OPENAI_MODEL`. `FIREWALL_OPENAI_BASE_URL` points it at Azure OpenAI, Ollama, vLLM or any other OpenAI-compatible server.
+
+To try the US profile, set `FIREWALL_CONFIG_PATH=examples/configs/us-startup.yaml` in `.env`, restart, and ask about an `account`, a `vendor` or `debug` output.
 
 ## Case study
 
@@ -148,6 +150,7 @@ Design decisions, trade-offs and **known gaps** are in [docs/architecture.md](do
 - [x] Pipeline, HTTP API, PII guard, heuristic injection guard
 - [x] Packs by layer, YAML configuration, plugins through entry points
 - [x] Benchmark with a quality gate in CI
+- [x] OpenAI and OpenAI-compatible providers
 - [ ] OpenAI-compatible proxy with streaming
 - [ ] Tool-call authorization
 - [ ] Langfuse sink and alerts

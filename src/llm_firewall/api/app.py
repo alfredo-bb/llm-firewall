@@ -1,6 +1,8 @@
 """Composition root: the only place that knows which concrete classes are in use."""
 
 import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 
@@ -31,10 +33,21 @@ def create_app(
     if output_guard is None:
         output_guard = build_pii_guard(config or load_config(settings.config_path))
 
-    app = FastAPI(title="LLM Firewall", version="0.1.0")
+    if llm is None:
+        llm = build_llm(settings)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        yield  # the app serves requests here
+        # On shutdown, close the provider's open connections instead of leaving them to the OS.
+        close = getattr(llm, "aclose", None)
+        if close is not None:
+            await close()
+
+    app = FastAPI(title="LLM Firewall", version="0.1.0", lifespan=lifespan)
     app.state.settings = settings
     app.state.firewall = Firewall(
-        llm=llm or FakeLLM(),
+        llm=llm,
         input_guard=input_guard or HeuristicInjectionGuard(),
         output_guard=output_guard,
         sink=sink or LoggingSink(),
@@ -55,3 +68,26 @@ def create_app(
         return ChatResponse(request_id=request_id, outcome=result.outcome, reply=result.reply)
 
     return app
+
+
+def build_llm(settings: Settings) -> LLMProvider:
+    """Pick the provider from the settings. Imported lazily, so the OpenAI SDK is only needed
+    by those who use it."""
+    if settings.llm_provider == "fake":
+        return FakeLLM()
+
+    from openai import AsyncOpenAI
+
+    from llm_firewall.adapters.openai_llm import OpenAILLM
+
+    assert settings.openai_api_key is not None  # noqa: S101 - guaranteed by Settings
+    assert settings.openai_model is not None  # noqa: S101
+    client = AsyncOpenAI(
+        api_key=settings.openai_api_key.get_secret_value(),
+        base_url=settings.openai_base_url,
+        # The firewall already enforces llm_timeout_s around the whole call. This inner limit
+        # stops a single attempt from using it all, so the one retry still has time to run.
+        timeout=settings.llm_timeout_s / 2,
+        max_retries=1,
+    )
+    return OpenAILLM(client, settings.openai_model, settings.system_prompt)

@@ -11,16 +11,18 @@ import importlib
 import re
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Annotated, cast
+from typing import Annotated, Literal, Self, cast
 
 import yaml
 from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    SecretStr,
     StringConstraints,
     ValidationError,
     field_validator,
+    model_validator,
 )
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from stdnum import luhn
@@ -41,6 +43,31 @@ class Settings(BaseSettings):
     api_key_hashes: dict[str, Sha256Hex] = Field(min_length=1)
     config_path: Path = Path("firewall.yaml")
     llm_timeout_s: float = Field(default=30.0, gt=0)
+
+    # Which LLM sits behind the firewall. "fake" needs no key and costs nothing.
+    llm_provider: Literal["fake", "openai"] = "fake"
+    # SecretStr: printing the settings, or a traceback that shows them, reveals "**********".
+    openai_api_key: SecretStr | None = None
+    # No default model: names change often, and a silent default is a surprise on the invoice.
+    openai_model: str | None = None
+    # For Azure OpenAI, Ollama, vLLM or any other server with an OpenAI-compatible API.
+    openai_base_url: str | None = None
+    system_prompt: str | None = None
+
+    @model_validator(mode="after")
+    def _provider_is_complete(self) -> Self:
+        if self.llm_provider == "openai":
+            missing = [
+                name
+                for name, value in (
+                    ("FIREWALL_OPENAI_API_KEY", self.openai_api_key),
+                    ("FIREWALL_OPENAI_MODEL", self.openai_model),
+                )
+                if not value
+            ]
+            if missing:
+                raise ValueError(f"FIREWALL_LLM_PROVIDER=openai needs {', '.join(missing)}")
+        return self
 
 
 # --- validators that a YAML file may name --------------------------------------------------------

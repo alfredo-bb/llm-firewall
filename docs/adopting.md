@@ -123,7 +123,26 @@ uv run python -m benchmarks.run_evals --config config/firewall.yaml --show-error
 
 Cases are generated from your packs' samplers and negatives, and the report lists every miss and false alarm. Custom YAML detectors have no samplers, so they only show up as false alarms: one more reason to turn important entities into a pack.
 
-## 8. Before going to production
+## 8. Connect your LLM
+
+```bash
+uv sync --extra openai        # or: pip install "llm-firewall[openai]"
+```
+
+```bash
+# .env
+FIREWALL_LLM_PROVIDER=openai
+FIREWALL_OPENAI_API_KEY=sk-...
+FIREWALL_OPENAI_MODEL=the-model-you-use
+FIREWALL_OPENAI_BASE_URL=https://...      # optional: Azure OpenAI, Ollama, vLLM...
+FIREWALL_SYSTEM_PROMPT=You are the customer assistant of ...
+```
+
+If `openai` is chosen without a key or a model, the service refuses to start and names what is missing. The key is a `SecretStr`, so it never shows up in logs or tracebacks.
+
+Another provider is one class with an `async def complete(self, message: str) -> str` method, chosen in `build_llm` in `api/app.py`. Nothing in `core/` changes.
+
+## 9. Before going to production
 
 - [ ] The LLM can only fetch data the current user is allowed to see. The firewall reduces risk; it does not replace authorization.
 - [ ] Uploaded documents and tool results go through `Firewall.check_untrusted()` before they enter the context.
