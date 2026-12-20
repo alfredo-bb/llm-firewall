@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.env
+.coverage
+.*_cache/
+dist/
+# Patches and archives handed over while building it: applied, then deleted
+/*.patch
+/*.zip
+# Personal learning material, not part of the public project
+/GUIA.md
+/labs/

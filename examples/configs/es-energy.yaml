@@ -1,0 +1,8 @@
+# Una comercializadora eléctrica española: el caso en el que se diseñó el firewall.
+packs: [universal, es, es_energy]
+
+default_action: mask
+policy:
+  IBAN: block
+  CREDIT_CARD: block
+  SECRET: block

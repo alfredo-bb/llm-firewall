@@ -1,0 +1,18 @@
+[project]
+name = "acme-firewall-pack"
+version = "0.1.0"
+description = "Acme Corp entities for llm-firewall"
+requires-python = ">=3.12"
+dependencies = ["llm-firewall"]
+
+# This table is the whole plugin mechanism: after `pip install`, the pack named "acme"
+# can be listed under `packs:` in any firewall YAML.
+[project.entry-points."llm_firewall.packs"]
+acme = "acme_pack:PACK"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+include = ["acme_pack.py"]

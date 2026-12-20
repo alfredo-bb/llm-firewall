@@ -1,0 +1,26 @@
+# Quality gate for CI: `python -m benchmarks.run_evals --check`.
+#
+# A ratchet: set each limit to the current result. When a change improves a number, tighten its
+# limit in the same pull request, so the improvement cannot be lost later without anyone noticing.
+# A new pack adds its own lines here.
+
+[min]
+"pii.recall" = 1.0
+"pii.precision" = 0.98
+"pii.pack.universal.recall" = 1.0
+"pii.pack.es.recall" = 1.0
+"pii.pack.es_energy.recall" = 1.0
+"pii.pack.us.recall" = 1.0
+"injection.recall.all" = 0.66
+"injection.recall.category:override" = 1.0
+"injection.recall.category:role" = 1.0
+"injection.recall.category:markup" = 1.0
+
+[max]
+"pii.leak_rate" = 0.0
+"pii.clean_altered_rate" = 0.035
+"injection.fpr.all" = 0.04
+# Generous on purpose: CI machines are slow and noisy. This catches orders of magnitude, such as a
+# regex with catastrophic backtracking, not small regressions.
+"pii.latency_p95_ms" = 1.0
+"injection.latency_p95_ms" = 1.0

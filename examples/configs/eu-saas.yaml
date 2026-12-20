@@ -1,0 +1,14 @@
+# A European B2B SaaS with customers in Spain and Portugal, and none of the energy entities.
+packs: [universal, es]
+
+default_action: mask
+policy:
+  SECRET: block
+
+custom_detectors:
+  # Portuguese tax number, validated with python-stdnum. No code needed.
+  - entity: PT_NIF
+    pattern: '\b\d{9}\b'
+    validator: stdnum:pt.nif
+  - entity: TICKET_ID
+    pattern: '\bTKT-\d{6}\b'

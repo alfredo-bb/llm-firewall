@@ -1,0 +1,70 @@
+[project]
+name = "llm-firewall"
+version = "0.1.0"
+description = "Input, output and observability guardrails for LLM applications, with first-class support for Spanish and energy-sector PII."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "fastapi>=0.115",
+    "pydantic-settings>=2.4",
+    "python-stdnum>=2.0",
+    "pyyaml>=6.0",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+openai = [
+    "openai>=1.40",
+]
+langfuse = [
+    "langfuse>=3",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2",
+    "hypothesis>=6.100",
+    "langfuse>=3",
+    "mypy>=1.11",
+    "openai>=1.40",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=5",
+    "ruff>=0.6",
+    "types-pyyaml",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--strict-markers"
+xfail_strict = true
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["src/llm_firewall", "benchmarks"]
+mypy_path = "src"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "S", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["llm_firewall", "benchmarks"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+# One-line sample generators read better than wrapped ones.
+"benchmarks/generate_pii.py" = ["E501"]
+"src/llm_firewall/packs/*.py" = ["E501"]
+"examples/**" = ["S101", "E501"]

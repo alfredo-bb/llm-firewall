@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>llm-firewall · dashboard</title>
+  <link rel="icon" href="/dashboard/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dashboard/static/style.css">
+  <script src="/dashboard/static/app.js" defer></script>
+</head>
+<body>
+  <main id="login" class="login" hidden>
+    <form id="login-form" class="card login-card">
+      <h1><span class="logo">◆</span> llm-firewall</h1>
+      <p class="muted">Security dashboard. Use an <strong>admin</strong> key: client keys are refused.</p>
+      <label for="key">Admin key</label>
+      <input id="key" type="password" autocomplete="off" required>
+      <p id="login-error" class="error" hidden></p>
+      <button type="submit">Open dashboard</button>
+      <p class="muted small">The key stays in this browser tab only and is sent as <code>X-API-Key</code>.</p>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <header class="top">
+      <div class="brand"><span class="logo">◆</span> llm-firewall</div>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="live" aria-selected="true">Live</button>
+        <button role="tab" data-tab="history" aria-selected="false">History</button>
+      </nav>
+      <div class="status"><span id="dot" class="dot"></span><span id="status-text" class="muted">connecting…</span></div>
+      <button id="logout" class="ghost">Log out</button>
+    </header>
+
+    <section id="tab-live" class="tab">
+      <div class="kpis" id="live-kpis"></div>
+      <div class="grid two">
+        <article class="card">
+          <h2>Outcomes</h2>
+          <div id="outcome-bar" class="stack"></div>
+          <ul id="outcome-legend" class="legend"></ul>
+          <h2 class="spaced">Injection rules triggered</h2>
+          <div id="rules" class="bars"></div>
+        </article>
+        <article class="card">
+          <h2>Personal data found</h2>
+          <div id="entities" class="bars"></div>
+        </article>
+      </div>
+      <div class="grid two">
+        <article class="card">
+          <h2>Clients</h2>
+          <table id="clients"><thead><tr><th>Client</th><th class="num">Requests</th><th class="num">Blocked</th><th class="num">Errors</th><th class="num">Tokens</th></tr></thead><tbody></tbody></table>
+        </article>
+        <article class="card">
+          <h2>Alerts</h2>
+          <ul id="alerts" class="alerts"></ul>
+        </article>
+      </div>
+      <article class="card">
+        <h2>Recent requests <span class="muted small">metadata only, never the text</span></h2>
+        <table id="recent"><thead><tr><th>Time</th><th>Client</th><th>Outcome</th><th>Found</th><th>Rules</th><th>Model</th><th class="num">ms</th></tr></thead><tbody></tbody></table>
+      </article>
+    </section>
+
+    <section id="tab-history" class="tab" hidden>
+      <div class="toolbar">
+        <label for="days">Period</label>
+        <select id="days"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+        <span id="history-note" class="muted small"></span>
+      </div>
+      <div id="history-off" class="card notice" hidden>
+        <h2>History needs Langfuse</h2>
+        <p>The live tab counts since the service started. For cost per day, per model and per client, connect Langfuse:</p>
+        <pre>FIREWALL_LANGFUSE_PUBLIC_KEY=pk-lf-...
+FIREWALL_LANGFUSE_SECRET_KEY=sk-lf-...</pre>
+      </div>
+      <p id="history-error" class="error" hidden></p>
+      <div id="history-on" hidden>
+        <div class="kpis" id="history-kpis"></div>
+        <div class="grid two">
+          <article class="card"><h2>Cost per day <span class="muted small">USD</span></h2><div id="cost-chart" class="chart"></div></article>
+          <article class="card"><h2>Requests per day</h2><div id="outcome-chart" class="chart"></div><ul id="history-legend" class="legend"></ul></article>
+        </div>
+        <div class="grid two">
+          <article class="card"><h2>By model</h2><table id="by-model"><thead><tr><th>Model</th><th class="num">Cost</th><th class="num">Tokens in</th><th class="num">Tokens out</th></tr></thead><tbody></tbody></table></article>
+          <article class="card"><h2>By client</h2><table id="by-client"><thead><tr><th>Client</th><th class="num">Cost</th><th class="num">Tokens in</th><th class="num">Tokens out</th></tr></thead><tbody></tbody></table></article>
+        </div>
+        <p class="muted small">Costs are computed by Langfuse from its model price tables. Models it does not know, such as local ones, count as zero until a price is defined in Langfuse.</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
