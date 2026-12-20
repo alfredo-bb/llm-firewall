@@ -22,6 +22,7 @@ _LEVELS: dict[Outcome, Level] = {
     Outcome.MASKED: "DEFAULT",
     Outcome.INPUT_BLOCKED: "WARNING",
     Outcome.OUTPUT_BLOCKED: "WARNING",
+    Outcome.TOOL_BLOCKED: "WARNING",
     Outcome.ERROR: "ERROR",
 }
 

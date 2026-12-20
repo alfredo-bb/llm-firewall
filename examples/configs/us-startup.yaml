@@ -12,3 +12,19 @@ custom_detectors:
   # Internal customer ids, "CUS-" followed by 8 digits.
   - entity: CUSTOMER_ID
     pattern: '\bCUS-\d{8}\b'
+
+# Tool calls the assistant may make, checked before they reach the application.
+# The application says who the user is in the X-Firewall-Subject header.
+tools:
+  default: deny                 # any tool not listed here
+  rules:
+    search_help_center: allow
+    delete_account: deny        # never through the assistant, whatever the user says
+    get_invoices:
+      require:
+        - {arg: customer_id, equals: $subject}   # only the user's own invoices
+        - {arg: limit, max: 50, optional: true}      # if given, at most 50
+    issue_refund:
+      require:
+        - {arg: customer_id, equals: $subject}
+        - {arg: amount_usd, min: 0, max: 100}  # larger refunds go to a human

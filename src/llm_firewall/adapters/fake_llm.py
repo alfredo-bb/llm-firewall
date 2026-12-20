@@ -6,9 +6,12 @@ chunks, as it does with real models.
 """
 
 import asyncio
-from collections.abc import AsyncIterator
+import json
+import re
+from collections.abc import AsyncIterator, Mapping
+from typing import Any
 
-from llm_firewall.core.models import Completion, LLMRequest
+from llm_firewall.core.models import Completion, LLMRequest, ToolCall
 
 _REPLIES = {
     # Spanish energy retailer (firewall.yaml, examples/configs/es-energy.yaml)
@@ -28,6 +31,9 @@ _REPLIES = {
 }
 _DEFAULT = "Hola / Hi! Ask about a contrato, factura, account, vendor or debug."
 
+# With tools available, a customer id in the question makes the fake call the first tool for it.
+_CUSTOMER_ID = re.compile(r"\b[A-Z]{1,3}-\d{2,8}\b")
+
 
 class FakeLLM:
     def __init__(self, chunk_size: int = 6) -> None:
@@ -35,12 +41,19 @@ class FakeLLM:
 
     async def complete(self, request: LLMRequest) -> Completion:
         message = await self._prepare(request)
-        text = self._reply(message)
+        call = self._tool_call(request)
+        if call is not None:
+            return Completion("", "fake", *self._tokens(request, ""), (call,), "tool_calls")
+        text = self._after_tool(request) or self._reply(message)
         return Completion(text, "fake", *self._tokens(request, text), finish_reason="stop")
 
     async def stream(self, request: LLMRequest) -> AsyncIterator[Completion]:
         message = await self._prepare(request)
-        text = self._reply(message)
+        call = self._tool_call(request)
+        if call is not None:
+            yield Completion("", "fake", *self._tokens(request, ""), (call,), "tool_calls")
+            return
+        text = self._after_tool(request) or self._reply(message)
         cut = "simula corte" in message or "simulate cut" in message
         for start in range(0, len(text), self._chunk_size):
             if cut and start >= len(text) // 2:
@@ -58,6 +71,30 @@ class FakeLLM:
         if "simula lento" in message or "simulate slow" in message:
             await asyncio.sleep(3600)
         return message
+
+    @staticmethod
+    def _tool_call(request: LLMRequest) -> ToolCall | None:
+        """Ask for the first tool, with the customer id found in the last user message."""
+        last = request.messages[-1] if request.messages else None
+        if not request.tools or last is None or last.role != "user":
+            return None  # after a tool result, answer with text instead
+        match = _CUSTOMER_ID.search(last.content or "")
+        if match is None:
+            return None
+        function: Mapping[str, Any] = request.tools[0].get("function", {})
+        properties = function.get("parameters", {}).get("properties", {})
+        key = "customer_id" if "customer_id" in properties else next(iter(properties), "id")
+        arguments = json.dumps({key: match.group()})
+        return ToolCall("call_fake_1", str(function.get("name", "tool")), arguments)
+
+    @staticmethod
+    def _after_tool(request: LLMRequest) -> str | None:
+        """After a tool result, answer with it, as a model would. It still goes through the
+        output guard: a tool can return personal data too."""
+        last = request.messages[-1] if request.messages else None
+        if last is None or last.role != "tool":
+            return None
+        return f"Aquí tienes / Here you go: {last.content}"
 
     @staticmethod
     def _reply(message: str) -> str:

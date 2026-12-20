@@ -162,7 +162,48 @@ The firewall's configuration decides the model, not the caller: the `model` fiel
 
 Errors follow the OpenAI format, so SDKs raise their usual exceptions. A provider that fails before any text was sent gives a 502; after text has been sent, the stream ends with an `error` event.
 
-## 10. Observe it
+## 10. Authorize tool calls
+
+An assistant with tools is only as safe as the calls it makes. A prompt injection does not need to break the model: it only needs to make it ask for `get_invoices(customer_id="someone else")`. The firewall checks every call against rules in your YAML before your application sees it:
+
+```yaml
+tools:
+  default: deny                          # tools not listed below
+  rules:
+    search_help_center: allow
+    delete_account: deny                 # never through the assistant
+    get_invoices:
+      require:
+        - {arg: customer_id, equals: $subject}   # only the user's own invoices
+        - {arg: limit, max: 50, optional: true}  # if given, at most 50
+    issue_refund:
+      require:
+        - {arg: customer_id, equals: $subject}
+        - {arg: amount_usd, min: 0, max: 100}
+```
+
+Tell the firewall who the user is with one header. Your application sets it after its own login, so the user cannot choose it:
+
+```python
+client = OpenAI(base_url=..., api_key=..., default_headers={"X-Firewall-Subject": user.id})
+```
+
+| Condition | Holds when the argument… |
+|---|---|
+| `equals: $subject` | equals the `X-Firewall-Subject` of the request |
+| `equals: <value>` | equals that value |
+| `one_of: [a, b]` | is one of the values |
+| `matches: '<regex>'` | is a string that fully matches the pattern |
+| `min:` / `max:` | is a number within the bounds (`true` is not a number) |
+| `optional: true` | is absent, or present and passing the other checks |
+
+`arg` can reach into nested objects: `filters.customer_id`. Every condition of a rule must hold, and a rule needs at least one condition: `{arg: x}` alone is rejected at startup, because it would allow anything.
+
+If any call in a reply is refused, the whole reply is: the application receives `finish_reason: "content_filter"` and no tool calls, so it runs nothing. Half of a set of calls can leave an application in a state nobody planned. The reason, such as `get_invoices: customer_id must match the subject`, goes to the event, the logs and the dashboard, never with the argument values.
+
+Without a `tools:` section, the firewall does not manage tools and every call passes through.
+
+## 11. Observe it
 
 Every request produces one event with metadata only: client, outcome, triggered rules, how many entities of each type were found, latency, error type. Never the prompt, the reply or the values found.
 
@@ -182,7 +223,7 @@ Each request becomes a trace with one `guardrail` observation and two scores, `f
 
 The SDK sends from a background thread. If Langfuse is down, events are dropped and the service carries on.
 
-## 11. The dashboard
+## 12. The dashboard
 
 `/dashboard` is a page served by the firewall itself, so there is nothing else to deploy. It needs an **admin** key, separate from client keys:
 
@@ -206,9 +247,10 @@ python -c "import hashlib; print(hashlib.sha256(b'your-admin-key').hexdigest())"
 
 Both read from `/v1/admin/stats` and `/v1/admin/history?days=7`, which you can also call from your own tools.
 
-## 12. Before going to production
+## 13. Before going to production
 
-- [ ] The LLM can only fetch data the current user is allowed to see. The firewall reduces risk; it does not replace authorization.
+- [ ] Tool calls go through a `tools:` section with `default: deny`, and every tool that reads personal data checks `$subject`.
+- [ ] Your tools also check permissions themselves. The firewall is a second lock, not the only one.
 - [ ] Uploaded documents and tool results go through `Firewall.check_untrusted()` before they enter the context.
 - [ ] API keys are stored as SHA-256 hashes, one per client, and admin keys are not shared with any client.
 - [ ] `/dashboard` is only reachable from your internal network, or behind your SSO proxy.

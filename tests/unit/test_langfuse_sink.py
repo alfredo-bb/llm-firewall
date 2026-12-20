@@ -144,3 +144,10 @@ def test_no_llm_call_no_generation(sink: LangfuseSink, recorder: Recorder) -> No
     )
     sink.close()
     assert [s.name for s in recorder.spans.get_finished_spans()] == ["firewall.input_blocked"]
+
+
+def test_every_outcome_has_a_level() -> None:
+    """A new Outcome without a level would raise KeyError on every request that has it."""
+    from llm_firewall.adapters.langfuse_sink import _LEVELS
+
+    assert set(_LEVELS) == set(Outcome)

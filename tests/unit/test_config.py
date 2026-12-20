@@ -37,6 +37,16 @@ def test_default_config_loads() -> None:
             "no module",
         ),
         ("custom_detectors: [{entity: X_ID, pattern: x, validator: 'stdnum:os'}]\n", "no module"),
+        ("tools: {default: maybe}\n", "Input should be 'allow' or 'deny'"),
+        ("tools: {rules: {t: sometimes}}\n", "Input should be 'allow' or 'deny'"),
+        ("tools: {rules: {t: {require: []}}}\n", "at least 1 item"),
+        ("tools: {rules: {t: {require: [{arg: x}]}}}\n", "checks nothing"),
+        ("tools: {rules: {t: {require: [{arg: x, matches: '('}]}}}\n", "invalid regex"),
+        ("tools: {rules: {t: {require: [{arg: 'a..b', equals: 1}]}}}\n", "String should match"),
+        (
+            "tools: {rules: {t: {require: [{arg: x, eqals: 1}]}}}\n",
+            "Extra inputs are not permitted",
+        ),
     ],
 )
 def test_invalid_files_name_the_file_and_the_problem(
@@ -85,3 +95,26 @@ async def test_custom_detector_case_sensitivity() -> None:
     )
     guard = build_pii_guard(config)
     assert (await guard.inspect("ID-42 id-42")).text == "[X_ID] id-42"
+
+
+def test_tool_rules_from_yaml(tmp_path: Path) -> None:
+    from llm_firewall.config import build_tool_guard
+    from llm_firewall.core.models import ToolCall
+
+    path = write(
+        tmp_path,
+        "tools:\n"
+        "  rules:\n"
+        "    search: allow\n"
+        "    get_invoices:\n"
+        "      require:\n"
+        "        - {arg: customer_id, equals: $subject}\n"
+        "        - {arg: limit, max: 50, optional: true}\n",
+    )
+    guard = build_tool_guard(load_config(path))
+    ok = ToolCall("c", "get_invoices", '{"customer_id": "C-1"}')
+    too_many = ToolCall("c", "get_invoices", '{"customer_id": "C-1", "limit": 500}')
+    unlisted = ToolCall("c", "delete_everything", "{}")
+    assert not guard.inspect((ok,), "C-1").blocked
+    assert guard.inspect((too_many,), "C-1").denials == ("get_invoices: limit is above 50",)
+    assert guard.inspect((unlisted,), "C-1").blocked  # default is deny

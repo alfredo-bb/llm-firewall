@@ -13,6 +13,8 @@ from llm_firewall.core.models import (
     OutputVerdict,
     SecurityEvent,
     Source,
+    ToolCall,
+    ToolVerdict,
 )
 
 
@@ -31,6 +33,15 @@ class InputGuard(Protocol):
 
 class OutputGuard(Protocol):
     async def inspect(self, text: str) -> OutputVerdict: ...
+
+
+class ToolGuard(Protocol):
+    """Decides whether the tool calls an LLM asked for may reach the application.
+
+    `subject` is who the conversation is on behalf of, as the calling application states it.
+    """
+
+    def inspect(self, calls: tuple[ToolCall, ...], subject: str | None) -> ToolVerdict: ...
 
 
 class EventSink(Protocol):

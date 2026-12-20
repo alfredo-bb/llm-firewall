@@ -12,7 +12,7 @@ from typing import Any
 
 from llm_firewall.core.models import Outcome, SecurityEvent
 
-_BLOCKS = {Outcome.INPUT_BLOCKED, Outcome.OUTPUT_BLOCKED}
+_BLOCKS = {Outcome.INPUT_BLOCKED, Outcome.OUTPUT_BLOCKED, Outcome.TOOL_BLOCKED}
 
 
 @dataclass
@@ -31,6 +31,7 @@ class LiveStats:
         self._outcomes: Counter[str] = Counter()
         self._entities: Counter[str] = Counter()
         self._rules: Counter[str] = Counter()
+        self._tools: Counter[str] = Counter()
         self._clients: defaultdict[str, _Usage] = defaultdict(_Usage)
         self._models: defaultdict[str, _Usage] = defaultdict(_Usage)
         # Bounded on purpose: a long-running service must not grow without limit.
@@ -42,6 +43,7 @@ class LiveStats:
         self._outcomes[event.outcome] += 1
         self._entities.update(event.entities)
         self._rules.update(event.rule_ids)
+        self._tools.update(event.tool_denials)
         self._latencies.append(event.latency_ms)
         for usage in self._usages(event):
             usage.requests += 1
@@ -58,6 +60,7 @@ class LiveStats:
                 "latency_ms": event.latency_ms,
                 "entities": dict(event.entities),
                 "rule_ids": list(event.rule_ids),
+                "tool_denials": list(event.tool_denials),
                 "model": event.model,
             }
         )
@@ -84,6 +87,7 @@ class LiveStats:
             "outcomes": {o.value: self._outcomes[o] for o in Outcome},
             "entities": dict(self._entities.most_common()),
             "rules": dict(self._rules.most_common()),
+            "tool_denials": dict(self._tools.most_common()),
             "latency_ms": {"p50": pct(0.5), "p95": pct(0.95)},
             "tokens": {
                 "input": sum(u.input_tokens for u in self._clients.values()),

@@ -30,6 +30,7 @@ class Outcome(StrEnum):
     MASKED = "masked"
     INPUT_BLOCKED = "input_blocked"
     OUTPUT_BLOCKED = "output_blocked"
+    TOOL_BLOCKED = "tool_blocked"
     ERROR = "error"
 
 
@@ -115,6 +116,17 @@ class OutputVerdict:
 
 
 @dataclass(frozen=True, slots=True)
+class ToolVerdict:
+    """Why each refused tool call was refused. Empty means every call may run."""
+
+    denials: tuple[str, ...] = ()
+
+    @property
+    def blocked(self) -> bool:
+        return bool(self.denials)
+
+
+@dataclass(frozen=True, slots=True)
 class FirewallResult:
     outcome: Outcome
     reply: str | None = None
@@ -159,3 +171,5 @@ class SecurityEvent:
     model: str | None = None
     input_tokens: int = 0
     output_tokens: int = 0
+    # Refused tool calls: the tool and the broken condition, never the argument values.
+    tool_denials: tuple[str, ...] = ()

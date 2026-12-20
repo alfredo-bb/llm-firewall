@@ -29,7 +29,9 @@ from stdnum import luhn
 
 from llm_firewall.core.errors import ConfigError
 from llm_firewall.core.models import PiiAction
+from llm_firewall.core.ports import ToolGuard
 from llm_firewall.guards.pii import PatternDetector, PiiGuard, Validator
+from llm_firewall.guards.tools import AllowAllTools, Condition, ToolPolicy, ToolRule
 from llm_firewall.packs import Pack, available_packs
 
 Sha256Hex = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
@@ -153,11 +155,82 @@ class CustomDetector(_Strict):
         return PatternDetector(self.entity, re.compile(self.pattern, flags), validator)
 
 
+ArgPath = Annotated[
+    str, StringConstraints(pattern=r"^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*$")
+]
+Scalar = str | int | float | bool
+
+
+class ArgCondition(_Strict):
+    """One check on one tool argument. `equals: $subject` means "the session's subject"."""
+
+    arg: ArgPath
+    equals: Scalar | None = None
+    one_of: list[Scalar] | None = Field(default=None, min_length=1)
+    matches: str | None = None
+    min: float | None = None
+    max: float | None = None
+    optional: bool = False
+
+    @field_validator("matches")
+    @classmethod
+    def _compiles(cls, pattern: str | None) -> str | None:
+        if pattern is not None:
+            try:
+                re.compile(pattern)
+            except re.error as exc:
+                raise ValueError(f"invalid regex: {exc}") from exc
+        return pattern
+
+    @model_validator(mode="after")
+    def _checks_something(self) -> Self:
+        checks = (self.equals, self.one_of, self.matches, self.min, self.max)
+        if all(c is None for c in checks):
+            # A condition that only names an argument would silently allow anything.
+            raise ValueError(f"condition on {self.arg!r} checks nothing")
+        return self
+
+    def build(self) -> Condition:
+        return Condition(
+            arg=self.arg,
+            **({"equals": self.equals} if self.equals is not None else {}),
+            one_of=tuple(self.one_of) if self.one_of is not None else None,
+            matches=re.compile(self.matches) if self.matches is not None else None,
+            min=self.min,
+            max=self.max,
+            optional=self.optional,
+        )
+
+
+class ToolRuleConfig(_Strict):
+    require: list[ArgCondition] = Field(min_length=1)
+
+
+class ToolsConfig(_Strict):
+    """Present means "the firewall authorizes tool calls". Absent, every call passes."""
+
+    default: Literal["allow", "deny"] = "deny"
+    rules: dict[str, Literal["allow", "deny"] | ToolRuleConfig] = Field(default_factory=dict)
+
+    def build(self) -> ToolPolicy:
+        rules = {}
+        for name, rule in self.rules.items():
+            if rule == "allow":
+                rules[name] = ToolRule()
+            elif rule == "deny":
+                rules[name] = ToolRule(allow=False)
+            else:
+                assert isinstance(rule, ToolRuleConfig)  # noqa: S101 - narrows for mypy
+                rules[name] = ToolRule(require=tuple(c.build() for c in rule.require))
+        return ToolPolicy(rules, default_allow=self.default == "allow")
+
+
 class FirewallConfig(_Strict):
     packs: list[str] = Field(default_factory=lambda: ["universal"])
     default_action: PiiAction = PiiAction.MASK
     policy: dict[EntityName, PiiAction] = Field(default_factory=dict)
     custom_detectors: list[CustomDetector] = Field(default_factory=list)
+    tools: ToolsConfig | None = None
 
 
 def load_config(path: Path) -> FirewallConfig:
@@ -189,3 +262,7 @@ def build_pii_guard(config: FirewallConfig, packs: Mapping[str, Pack] | None = N
         # Most likely a typo, such as "US_SNN". Ignoring it would apply the default silently.
         raise ConfigError(f"policy names {orphans}, which nothing detects; known: {sorted(known)}")
     return PiiGuard(detectors, config.policy, config.default_action)
+
+
+def build_tool_guard(config: FirewallConfig) -> ToolGuard:
+    return config.tools.build() if config.tools is not None else AllowAllTools()

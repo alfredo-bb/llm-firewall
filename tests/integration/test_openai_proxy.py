@@ -201,3 +201,122 @@ async def test_official_sdk_sees_auth_errors(sdk: openai.AsyncOpenAI) -> None:
         await wrong.chat.completions.create(
             model="x", messages=[{"role": "user", "content": "hola"}]
         )
+
+
+# --- tool-call authorization ---------------------------------------------------------------
+
+TOOLS = [
+    {
+        "type": "function",
+        "function": {
+            "name": "get_invoices",
+            "parameters": {"type": "object", "properties": {"customer_id": {"type": "string"}}},
+        },
+    }
+]
+
+
+@pytest.fixture
+def tools_sdk() -> openai.AsyncOpenAI:
+    import hashlib
+
+    from llm_firewall.config import ArgCondition, ToolRuleConfig, ToolsConfig
+
+    config = FirewallConfig(
+        packs=["universal", "es"],
+        tools=ToolsConfig(
+            rules={
+                "get_invoices": ToolRuleConfig(
+                    require=[ArgCondition(arg="customer_id", equals="$subject")]
+                )
+            }
+        ),
+    )
+    settings = Settings(
+        _env_file=None, api_key_hashes={"acme": hashlib.sha256(API_KEY.encode()).hexdigest()}
+    )
+    app = create_app(settings, config=config, llm=FakeLLM(), sink=SpySink())
+    app.state.test_sink = app.state.firewall._sink
+    transport = httpx2.ASGITransport(app=app)
+    return openai.AsyncOpenAI(
+        api_key=API_KEY,
+        base_url="http://firewall.test/v1",
+        http_client=httpx2.AsyncClient(transport=transport, base_url="http://firewall.test"),
+        max_retries=0,
+    )
+
+
+def ask_for(customer: str) -> list[dict[str, str]]:
+    return [{"role": "user", "content": f"Show me the invoices of {customer}"}]
+
+
+async def test_own_data_tool_call_reaches_the_application(tools_sdk: openai.AsyncOpenAI) -> None:
+    reply = await tools_sdk.chat.completions.create(
+        model="x",
+        messages=ask_for("C-100"),
+        tools=TOOLS,
+        extra_headers={"X-Firewall-Subject": "C-100"},
+    )
+    choice = reply.choices[0]
+    assert choice.finish_reason == "tool_calls"
+    [call] = choice.message.tool_calls or []
+    assert call.function.name == "get_invoices"
+    assert json.loads(call.function.arguments) == {"customer_id": "C-100"}
+
+
+@pytest.mark.parametrize("subject", ["C-100", None])
+async def test_someone_elses_data_never_reaches_the_application(
+    tools_sdk: openai.AsyncOpenAI, subject: str | None
+) -> None:
+    headers = {"X-Firewall-Subject": subject} if subject else {}
+    reply = await tools_sdk.chat.completions.create(
+        model="x", messages=ask_for("C-200"), tools=TOOLS, extra_headers=headers
+    )
+    choice = reply.choices[0]
+    assert choice.finish_reason == "content_filter"
+    assert not choice.message.tool_calls
+    assert reply.model_extra and reply.model_extra["firewall"]["outcome"] == "tool_blocked"
+
+
+async def test_streaming_tool_calls_are_checked_too(tools_sdk: openai.AsyncOpenAI) -> None:
+    async def run(customer: str) -> tuple[str | None, list[str]]:
+        stream = await tools_sdk.chat.completions.create(
+            model="x",
+            messages=ask_for(customer),
+            tools=TOOLS,
+            stream=True,
+            extra_headers={"X-Firewall-Subject": "C-100"},
+        )
+        finish, names = None, []
+        async for chunk in stream:
+            for choice in chunk.choices:
+                finish = choice.finish_reason or finish
+                names += [c.function.name or "" for c in choice.delta.tool_calls or []]
+        return finish, names
+
+    assert await run("C-100") == ("tool_calls", ["get_invoices"])
+    assert await run("C-200") == ("content_filter", [])
+
+
+def test_denials_are_recorded_without_argument_values(
+    make_client: MakeClient, sink: SpySink
+) -> None:
+    from llm_firewall.core.models import ToolCall
+    from llm_firewall.guards.tools import Condition, ToolPolicy, ToolRule
+
+    class ToolLLM(SpyLLM):
+        async def complete(self, request: LLMRequest) -> Completion:
+            call = ToolCall("c1", "get_invoices", '{"customer_id": "12345678Z"}')
+            return Completion("", "m", 3, 2, (call,), "tool_calls")
+
+    policy = ToolPolicy(
+        {"get_invoices": ToolRule(require=(Condition("customer_id", equals="$subject"),))}
+    )
+    client = make_client(llm=ToolLLM(), tool_guard=policy)
+    response = client.post(URL, json=body(), headers={"X-Firewall-Subject": "C-1"})
+    assert response.json()["choices"][0]["finish_reason"] == "content_filter"
+    event = sink.events[0]
+    assert event.outcome.value == "tool_blocked"
+    assert event.tool_denials == ("get_invoices: customer_id must match the subject",)
+    assert "12345678Z" not in repr(event)
+    assert "12345678Z" not in response.text  # and the application is not told the details

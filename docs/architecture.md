@@ -98,6 +98,16 @@ Hypothesis drives this: a property test cuts replies with values from every pack
 
 `run_chat` and `stream_chat` share the same guards and record the same event. Per-request state lives in a `_Trace` object created for each request, never on the shared `Firewall`. Upstream failures before the first byte become HTTP status codes; after it, they can only be events inside the stream, so the endpoint pulls the first item before sending its headers. Streams from the provider are closed with `contextlib.aclosing`: leaving an `async for` early does not close an async generator, and the provider's connection would otherwise stay open until garbage collection. A test caught this.
 
+### 16. Tool calls: the model proposes, rules decide
+
+The most damaging thing an injected prompt can do in an assistant with tools is not to say something, but to make it *do* something: fetch another customer's data, issue a refund. A system prompt cannot prevent that reliably, because the model is probabilistic. So tool calls are checked by plain code between the model and the application: conditions on the call's arguments, compared with the subject the application vouched for in `X-Firewall-Subject`.
+
+- **Deny by default** once a `tools:` section exists; without one, the firewall stays out of tool calls, so adopting it never breaks an existing application.
+- **All or nothing per reply.** Running half of a set of calls is a state nobody designed for.
+- **Fail closed on doubt:** unparseable arguments, a missing required argument or a subject rule without a subject are refusals.
+- **Reasons, not values,** reach events and dashboards. Arguments are often the most personal data in the conversation.
+- **The subject is trusted because of who sends it.** End users never call the firewall; the application does, with its own key, after its own login.
+
 ## Known gaps
 
 Some of these are written as `xfail` tests, which start failing the day the gap is closed.
@@ -111,7 +121,8 @@ Some of these are written as `xfail` tests, which start failing the day the gap 
 - **Custom regexes** come from configuration and are trusted. A pathological one can be slow; the benchmark's latency gate only covers built-in packs.
 - **Tracebacks**: an exception message can contain a fragment of the text being processed, and uvicorn logs it.
 - **Streaming latency**: text is held back by up to `FIREWALL_STREAM_HOLDBACK_CHARS` characters. A value that contains spaces and is longer than the window could be split; no built-in entity comes close at 512.
-- **Tool call arguments are not masked**: the application needs them intact to run the tool. Check them with tool-call authorization instead.
+- **Tool call arguments are not masked**: the application needs them intact to run the tool. Tool-call authorization checks them instead.
+- **Tool rules see one call at a time.** Limits across calls, such as "at most 3 refunds a day", need state the firewall does not keep; the application's own tools must enforce them.
 - **Text only**: images and audio are refused by the OpenAI-compatible endpoint.
 - **No rate limiting.** The block-spike alert reports abuse; it does not stop it.
 - **Live dashboard counters are per process** and reset on restart; History, from Langfuse, has neither limit.

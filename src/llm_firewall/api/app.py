@@ -16,9 +16,15 @@ from llm_firewall.api import admin, dashboard_routes, errors, openai_proxy
 from llm_firewall.api.auth import ClientId
 from llm_firewall.api.middleware import RequestIdMiddleware
 from llm_firewall.api.schemas import ChatRequest, ChatResponse
-from llm_firewall.config import FirewallConfig, Settings, build_pii_guard, load_config
+from llm_firewall.config import (
+    FirewallConfig,
+    Settings,
+    build_pii_guard,
+    build_tool_guard,
+    load_config,
+)
 from llm_firewall.core.firewall import Firewall
-from llm_firewall.core.ports import EventSink, InputGuard, LLMProvider, OutputGuard
+from llm_firewall.core.ports import EventSink, InputGuard, LLMProvider, OutputGuard, ToolGuard
 from llm_firewall.guards.injection import HeuristicInjectionGuard
 
 if TYPE_CHECKING:  # imported only for type hints: the packages are optional at runtime
@@ -34,13 +40,20 @@ def create_app(
     llm: LLMProvider | None = None,
     input_guard: InputGuard | None = None,
     output_guard: OutputGuard | None = None,
+    tool_guard: ToolGuard | None = None,
     sink: EventSink | None = None,
 ) -> FastAPI:
     """Build the app. Tests pass fakes here; production passes nothing."""
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     settings = settings or Settings()
+    # The YAML is read once and feeds both guards. Tests that inject a guard skip the file.
+    if config is None and (output_guard is None or tool_guard is None):
+        config = load_config(settings.config_path) if output_guard is None else FirewallConfig()
     if output_guard is None:
-        output_guard = build_pii_guard(config or load_config(settings.config_path))
+        assert config is not None  # noqa: S101 - set just above
+        output_guard = build_pii_guard(config)
+    if tool_guard is None:
+        tool_guard = build_tool_guard(config or FirewallConfig())
 
     if llm is None:
         llm = build_llm(settings)
@@ -72,6 +85,7 @@ def create_app(
         sink=sink,
         llm_timeout_s=settings.llm_timeout_s,
         stream_holdback_chars=settings.stream_holdback_chars,
+        tool_guard=tool_guard,
     )
     app.add_middleware(RequestIdMiddleware)
     errors.install(app)

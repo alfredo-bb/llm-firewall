@@ -13,7 +13,7 @@ from llm_firewall.core.ports import EventSink
 logger = logging.getLogger(__name__)
 alert_logger = logging.getLogger("llm_firewall.alerts")
 
-_BLOCKS = {Outcome.INPUT_BLOCKED, Outcome.OUTPUT_BLOCKED}
+_BLOCKS = {Outcome.INPUT_BLOCKED, Outcome.OUTPUT_BLOCKED, Outcome.TOOL_BLOCKED}
 
 
 class MultiSink:

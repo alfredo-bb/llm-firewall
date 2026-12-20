@@ -154,3 +154,23 @@ def test_the_script_never_uses_inner_html() -> None:
     script = files("llm_firewall.api").joinpath("dashboard/app.js").read_text("utf-8")
     assert "innerHTML" not in script.replace("never\n// innerHTML", "")
     assert "insertAdjacentHTML" not in script
+
+
+def test_tool_denials_show_up_in_the_stats(make_app: MakeApp) -> None:
+    from llm_firewall.core.models import Outcome, SecurityEvent
+
+    client = make_app()
+    stats = client.app.state.stats  # type: ignore[attr-defined]
+    stats.record(
+        SecurityEvent(
+            request_id="r",
+            client_id="acme",
+            outcome=Outcome.TOOL_BLOCKED,
+            latency_ms=1,
+            tool_denials=("get_invoices: customer_id must match the subject",),
+        )
+    )
+    data = client.get("/v1/admin/stats", headers={"X-API-Key": ADMIN_KEY}).json()
+    assert data["outcomes"]["tool_blocked"] == 1
+    assert data["tool_denials"] == {"get_invoices: customer_id must match the subject": 1}
+    assert data["clients"]["acme"]["blocked"] == 1

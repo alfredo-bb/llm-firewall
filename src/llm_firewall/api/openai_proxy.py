@@ -15,9 +15,9 @@ import json
 import logging
 import time
 from collections.abc import AsyncGenerator, AsyncIterator
-from typing import Any
+from typing import Annotated, Any
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Header, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from llm_firewall.api.auth import ClientId
@@ -51,7 +51,13 @@ def _usage(input_tokens: int, output_tokens: int) -> dict[str, int]:
 
 @router.post("/v1/chat/completions", response_model=None)
 async def chat_completions(
-    body: ChatCompletionRequest, client_id: ClientId, request: Request
+    body: ChatCompletionRequest,
+    client_id: ClientId,
+    request: Request,
+    # Who the conversation is on behalf of, for tool-call authorization. Trusted because the
+    # calling application sets it after authenticating with its own key; end users never
+    # talk to the firewall directly.
+    subject: Annotated[str | None, Header(alias="X-Firewall-Subject", max_length=200)] = None,
 ) -> JSONResponse | StreamingResponse:
     firewall: Firewall = request.app.state.firewall
     request_id: str = request.state.request_id
@@ -63,7 +69,9 @@ async def chat_completions(
     llm_request = body.to_core()
 
     if not body.stream:
-        result = await firewall.run_chat(llm_request, request_id=request_id, client_id=client_id)
+        result = await firewall.run_chat(
+            llm_request, request_id=request_id, client_id=client_id, subject=subject
+        )
         message: dict[str, Any] = {"role": "assistant", "content": result.reply}
         if result.tool_calls:
             message["tool_calls"] = [
@@ -81,7 +89,9 @@ async def chat_completions(
             }
         )
 
-    items = firewall.stream_chat(llm_request, request_id=request_id, client_id=client_id)
+    items = firewall.stream_chat(
+        llm_request, request_id=request_id, client_id=client_id, subject=subject
+    )
     # Pull the first item before answering. Until then, failures (input blocked, provider down)
     # can still become a proper HTTP status; once the 200 is sent, they can only be events.
     first = await anext(items)

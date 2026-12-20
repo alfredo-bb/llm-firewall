@@ -15,7 +15,8 @@ request -> auth -> [input guard] -> LLM -> [output guard] -> reply
 ```
 
 - **Input guard**: catches prompt injection and jailbreak patterns, in English and Spanish, from users and from documents or tool results.
-- **Output guard**: finds personal data and secrets in the reply, then masks it, blocks the reply or lets it through, per entity.
+- **Output guard**: finds personal data and secrets in the reply, then masks it, blocks the reply or lets it through, per entity. Streamed replies are masked chunk by chunk.
+- **Tool-call authorization**: when the LLM asks to call a tool, deterministic rules check its arguments against the user the application vouched for, before the call reaches the application. "Only this customer's invoices" cannot be talked away.
 - **Observability**: one metadata-only event per request, to JSON logs and optionally to [Langfuse](https://langfuse.com), plus an alert when a client keeps getting blocked. Events never contain the prompt or the reply.
 
 ## Dashboard
@@ -186,7 +187,7 @@ Design decisions, trade-offs and **known gaps** are in [docs/architecture.md](do
 - [x] Langfuse observability and block-spike alerts
 - [x] Security dashboard: live counters and cost history, admin role
 - [x] OpenAI-compatible endpoint, streaming included, with personal data masked chunk by chunk
-- [ ] Tool-call authorization
+- [x] Tool-call authorization with rules on arguments and the session's subject
 - [ ] Injection classifier as an extra signal
 
 A firewall reduces risk; it does not replace authorization. An LLM must never be able to fetch data that the current user is not allowed to see.

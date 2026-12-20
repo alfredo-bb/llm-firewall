@@ -1,7 +1,7 @@
 :root {
   --bg: #f6f7f9; --card: #ffffff; --text: #16191d; --muted: #667085; --line: #e4e7ec;
   --accent: #3559e0;
-  --allowed: #7a8699; --masked: #3559e0; --input_blocked: #d97706; --output_blocked: #c2410c; --error: #b42318;
+  --allowed: #7a8699; --masked: #3559e0; --input_blocked: #d97706; --output_blocked: #c2410c; --tool_blocked: #7c3aed; --error: #b42318;
   --radius: 10px; --shadow: 0 1px 2px rgba(16,24,40,.06);
   font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -52,7 +52,8 @@ button.ghost { background: transparent; color: var(--muted); border: 1px solid v
 .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
 .bars { display: grid; gap: 8px; }
-.bar-row { display: grid; grid-template-columns: 130px 1fr 48px; align-items: center; gap: 10px; font-size: 13px; }
+.bar-row { display: grid; grid-template-columns: minmax(130px, 45%) 1fr 48px; align-items: center; gap: 10px; font-size: 13px; }
+.bar-row > span:first-child { overflow-wrap: anywhere; }
 .bar-track { background: var(--bg); border-radius: 4px; height: 10px; overflow: hidden; }
 .bar-fill { background: var(--accent); height: 100%; border-radius: 4px; }
 .bar-row .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }

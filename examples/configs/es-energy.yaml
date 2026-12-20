@@ -6,3 +6,17 @@ policy:
   IBAN: block
   CREDIT_CARD: block
   SECRET: block
+
+# Herramientas que el asistente puede pedir, comprobadas antes de llegar a la aplicación.
+# La aplicación indica quién es el usuario en la cabecera X-Firewall-Subject.
+tools:
+  default: deny
+  rules:
+    search_tariffs: allow
+    get_contract:
+      require:
+        - {arg: customer_id, equals: $subject}           # solo sus propios contratos
+    get_invoices:
+      require:
+        - {arg: customer_id, equals: $subject}
+        - {arg: months, min: 1, max: 24, optional: true}   # si viene, entre 1 y 24

@@ -3,9 +3,11 @@
 // a strict Content-Security-Policy. Data is only ever inserted with textContent, never
 // innerHTML: values come from the network and must not become markup.
 
-const OUTCOMES = ["allowed", "masked", "input_blocked", "output_blocked", "error"];
+const OUTCOMES = ["allowed", "masked", "input_blocked", "output_blocked", "tool_blocked", "error"];
 const LABELS = { allowed: "Allowed", masked: "Masked", input_blocked: "Blocked (input)",
-                 output_blocked: "Blocked (output)", error: "Error" };
+                 output_blocked: "Blocked (output)", tool_blocked: "Blocked (tool)", error: "Error" };
+const BLOCKS = ["input_blocked", "output_blocked", "tool_blocked"];
+const blockedIn = (counts) => BLOCKS.reduce((n, k) => n + (counts[k] ?? 0), 0);
 const REFRESH_MS = 5000;
 const KEY = "llm-firewall-admin-key";
 const $ = (id) => document.getElementById(id);
@@ -103,7 +105,7 @@ function uptime(seconds) {
 
 function renderLive(s) {
   const o = s.outcomes, total = s.requests;
-  const blocked = o.input_blocked + o.output_blocked;
+  const blocked = blockedIn(o);
   $("live-kpis").replaceChildren(
     kpi("Requests", fmt(total), `since ${new Date(s.started_at).toLocaleTimeString()}`),
     kpi("Blocked", fmt(blocked), `${pct(blocked, total)} of requests`),
@@ -120,6 +122,7 @@ function renderLive(s) {
 
   bars("entities", s.entities, "No personal data found yet.");
   bars("rules", s.rules, "No injection rule triggered yet.");
+  bars("tools", s.tool_denials, "No tool call denied yet.");
 
   fillRows("clients", Object.entries(s.clients).map(([name, c]) => el("tr", {},
     el("td", {}, name), el("td", { class: "num" }, fmt(c.requests)), el("td", { class: "num" }, fmt(c.blocked)),
@@ -135,7 +138,8 @@ function renderLive(s) {
     el("td", { class: "muted" }, new Date(r.time).toLocaleTimeString()), el("td", {}, r.client_id),
     el("td", {}, badge(r.outcome)),
     el("td", {}, Object.entries(r.entities).map(([e, n]) => (n > 1 ? `${e} ×${n}` : e)).join(", ") || "–"),
-    el("td", {}, r.rule_ids.join(", ") || "–"), el("td", { class: "muted" }, r.model ?? "–"),
+    el("td", {}, [...r.rule_ids, ...r.tool_denials].join(", ") || "–"),
+    el("td", { class: "muted" }, r.model ?? "–"),
     el("td", { class: "num" }, r.latency_ms < 10 ? r.latency_ms.toFixed(1) : Math.round(r.latency_ms)))),
     "No requests yet.");
 
@@ -190,7 +194,7 @@ function barChart(container, days, series) {
 
 function renderHistory(h) {
   const requests = h.daily.reduce((n, d) => n + Object.values(d.outcomes).reduce((a, b) => a + b, 0), 0);
-  const blocked = h.daily.reduce((n, d) => n + (d.outcomes.input_blocked ?? 0) + (d.outcomes.output_blocked ?? 0), 0);
+  const blocked = h.daily.reduce((n, d) => n + blockedIn(d.outcomes), 0);
   const tokensIn = h.daily.reduce((n, d) => n + d.input_tokens, 0);
   const tokensOut = h.daily.reduce((n, d) => n + d.output_tokens, 0);
   $("history-kpis").replaceChildren(

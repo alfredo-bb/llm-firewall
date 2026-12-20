@@ -29,7 +29,7 @@ from llm_firewall.core.models import (
     StreamItem,
     ToolCall,
 )
-from llm_firewall.core.ports import EventSink, InputGuard, LLMProvider, OutputGuard
+from llm_firewall.core.ports import EventSink, InputGuard, LLMProvider, OutputGuard, ToolGuard
 from llm_firewall.core.streaming import StreamingRedactor
 
 logger = logging.getLogger(__name__)
@@ -52,6 +52,7 @@ class _Trace:
     rule_ids: tuple[str, ...] = ()
     findings: list[Finding] = field(default_factory=list)
     usage: Completion | None = None
+    tool_denials: tuple[str, ...] = ()
 
     def event(self) -> SecurityEvent:
         return SecurityEvent(
@@ -65,6 +66,7 @@ class _Trace:
             model=self.usage.model if self.usage else None,
             input_tokens=self.usage.input_tokens if self.usage else 0,
             output_tokens=self.usage.output_tokens if self.usage else 0,
+            tool_denials=self.tool_denials,
         )
 
 
@@ -78,6 +80,7 @@ class Firewall:
         sink: EventSink,
         llm_timeout_s: float = 30.0,
         stream_holdback_chars: int = 512,
+        tool_guard: ToolGuard | None = None,
     ) -> None:
         self._llm = llm
         self._input_guard = input_guard
@@ -85,6 +88,7 @@ class Firewall:
         self._sink = sink
         self._llm_timeout_s = llm_timeout_s
         self._holdback = stream_holdback_chars
+        self._tool_guard = tool_guard
 
     async def check_untrusted(self, text: str, source: Source) -> InputVerdict:
         """Inspect a document or a tool result before adding it to the LLM context."""
@@ -97,8 +101,14 @@ class Firewall:
         )
 
     async def run_chat(
-        self, request: LLMRequest, *, request_id: str, client_id: str
+        self,
+        request: LLMRequest,
+        *,
+        request_id: str,
+        client_id: str,
+        subject: str | None = None,
     ) -> FirewallResult:
+        """`subject`: who the conversation is on behalf of, for tool-call authorization."""
         trace = _Trace(request_id, client_id)
         try:
             trace.rule_ids = await self._inspect_input(request)
@@ -107,6 +117,9 @@ class Firewall:
                 return FirewallResult(trace.outcome, finish_reason="content_filter")
 
             completion = trace.usage = await self._call_llm(request)
+
+            if self._tools_refused(trace, completion.tool_calls, subject):
+                return FirewallResult(trace.outcome, finish_reason="content_filter")
 
             verdict = await self._output_guard.inspect(completion.text)
             trace.findings.extend(verdict.findings)
@@ -128,7 +141,12 @@ class Firewall:
             self._record(trace.event())
 
     async def stream_chat(
-        self, request: LLMRequest, *, request_id: str, client_id: str
+        self,
+        request: LLMRequest,
+        *,
+        request_id: str,
+        client_id: str,
+        subject: str | None = None,
     ) -> AsyncGenerator[StreamItem]:
         """Yields safe text as it comes, then exactly one StreamEnd. Raises like run_chat."""
         trace = _Trace(request_id, client_id)
@@ -161,6 +179,11 @@ class Firewall:
 
             tail = "" if redactor.blocked else await redactor.flush()
             trace.findings = redactor.findings
+            # Tool calls arrive whole at the end of a stream, so they are checked here, before
+            # anything about them has been sent.
+            if not redactor.blocked and self._tools_refused(trace, tuple(tool_calls), subject):
+                yield self._end(trace, "content_filter")
+                return
             if redactor.blocked:
                 trace.outcome = Outcome.OUTPUT_BLOCKED
                 yield self._end(trace, "content_filter")
@@ -178,6 +201,18 @@ class Firewall:
             self._record(trace.event())
 
     # --- helpers ---------------------------------------------------------------------------
+
+    def _tools_refused(
+        self, trace: _Trace, calls: tuple[ToolCall, ...], subject: str | None
+    ) -> bool:
+        if not calls or self._tool_guard is None:
+            return False
+        verdict = self._tool_guard.inspect(calls, subject)
+        if not verdict.blocked:
+            return False
+        trace.tool_denials = verdict.denials
+        trace.outcome = Outcome.TOOL_BLOCKED
+        return True
 
     async def _inspect_input(self, request: LLMRequest) -> tuple[str, ...]:
         """Rule ids triggered by any untrusted message, without repeats."""
