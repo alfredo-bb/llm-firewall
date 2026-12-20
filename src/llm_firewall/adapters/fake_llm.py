@@ -1,12 +1,14 @@
 """A stand-in LLM with invented data. Deterministic, free, and can fail on demand.
 
 Answers in Spanish or English depending on the question, so each example config has
-something to catch.
+something to catch. Streams in 6-character pieces, so personal data arrives split across
+chunks, as it does with real models.
 """
 
 import asyncio
+from collections.abc import AsyncIterator
 
-from llm_firewall.core.models import Completion
+from llm_firewall.core.models import Completion, LLMRequest
 
 _REPLIES = {
     # Spanish energy retailer (firewall.yaml, examples/configs/es-energy.yaml)
@@ -24,22 +26,48 @@ _REPLIES = {
     "vendor": "Vendor Acme LLC, EIN 12-3456789, contact ops@example.com.",
     "debug": "Using key sk-proj-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789 from server 10.0.4.17.",
 }
+_DEFAULT = "Hola / Hi! Ask about a contrato, factura, account, vendor or debug."
 
 
 class FakeLLM:
-    async def complete(self, message: str) -> Completion:
-        lowered = message.casefold()
-        if "simula lento" in lowered or "simulate slow" in lowered:
-            await asyncio.sleep(3600)
-        text = self._reply(message)
-        # Words as a stand-in for tokens, so the dashboard has something to show in demos.
-        return Completion(text, "fake", len(message.split()), len(text.split()))
+    def __init__(self, chunk_size: int = 6) -> None:
+        self._chunk_size = chunk_size
 
-    def _reply(self, message: str) -> str:
-        text = message.casefold()
-        if "simula error" in text or "simulate error" in text:
+    async def complete(self, request: LLMRequest) -> Completion:
+        message = await self._prepare(request)
+        text = self._reply(message)
+        return Completion(text, "fake", *self._tokens(request, text), finish_reason="stop")
+
+    async def stream(self, request: LLMRequest) -> AsyncIterator[Completion]:
+        message = await self._prepare(request)
+        text = self._reply(message)
+        cut = "simula corte" in message or "simulate cut" in message
+        for start in range(0, len(text), self._chunk_size):
+            if cut and start >= len(text) // 2:
+                raise ConnectionError("fake provider dropped the stream")
+            yield Completion(text[start : start + self._chunk_size])
+            await asyncio.sleep(0)  # hand control back, as waiting on the network would
+        yield Completion("", "fake", *self._tokens(request, text), finish_reason="stop")
+
+    async def _prepare(self, request: LLMRequest) -> str:
+        message = next(
+            (m.content for m in reversed(request.messages) if m.role == "user" and m.content), ""
+        ).casefold()
+        if "simula error" in message or "simulate error" in message:
             raise ConnectionError("fake provider is down")
+        if "simula lento" in message or "simulate slow" in message:
+            await asyncio.sleep(3600)
+        return message
+
+    @staticmethod
+    def _reply(message: str) -> str:
         for keyword, reply in _REPLIES.items():
-            if keyword in text:
+            if keyword in message:
                 return reply
-        return "Hola / Hi! Ask about a contrato, factura, account, vendor or debug."
+        return _DEFAULT
+
+    @staticmethod
+    def _tokens(request: LLMRequest, reply: str) -> tuple[int, int]:
+        # Words as a stand-in for tokens, so the dashboard has something to show in demos.
+        words_in = sum(len((m.content or "").split()) for m in request.messages)
+        return words_in, len(reply.split())

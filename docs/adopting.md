@@ -142,7 +142,27 @@ If `openai` is chosen without a key or a model, the service refuses to start and
 
 Another provider is one class with an `async def complete(self, message: str) -> str` method, chosen in `build_llm` in `api/app.py`. Nothing in `core/` changes.
 
-## 9. Observe it
+## 9. Put it in front of an existing application
+
+The firewall speaks the OpenAI Chat Completions API at `/v1/chat/completions`. An application that already uses an OpenAI SDK changes two values and nothing else:
+
+```python
+client = OpenAI(base_url="https://firewall.internal/v1", api_key="<firewall client key>")
+```
+
+What it does with a request:
+
+- **Every untrusted message is inspected**: user messages and tool results, the whole conversation and not just the last turn. System messages are trusted: they come from your application, which authenticated with its key.
+- **Replies are masked chunk by chunk** when `stream: true`. The firewall holds back the last `FIREWALL_STREAM_HOLDBACK_CHARS` characters (512 by default) and never splits a word, so a value cut across two chunks is always seen whole. Users see text slightly later; nothing leaks.
+- **Blocks look like OpenAI's own content filter**: `finish_reason: "content_filter"` and no content, so your application needs no new error handling.
+- **Tools pass through.** Tool definitions go to the model unchanged and tool calls come back to your application. To check them before they run, see the next section.
+- **Every response carries a `firewall` object** with the outcome and the request id, which OpenAI clients ignore and your logs can use.
+
+The firewall's configuration decides the model, not the caller: the `model` field and parameters such as `temperature` are accepted and ignored. Images and audio are refused with a 422, because the guards read text.
+
+Errors follow the OpenAI format, so SDKs raise their usual exceptions. A provider that fails before any text was sent gives a 502; after text has been sent, the stream ends with an `error` event.
+
+## 10. Observe it
 
 Every request produces one event with metadata only: client, outcome, triggered rules, how many entities of each type were found, latency, error type. Never the prompt, the reply or the values found.
 
@@ -162,7 +182,7 @@ Each request becomes a trace with one `guardrail` observation and two scores, `f
 
 The SDK sends from a background thread. If Langfuse is down, events are dropped and the service carries on.
 
-## 10. The dashboard
+## 11. The dashboard
 
 `/dashboard` is a page served by the firewall itself, so there is nothing else to deploy. It needs an **admin** key, separate from client keys:
 
@@ -186,7 +206,7 @@ python -c "import hashlib; print(hashlib.sha256(b'your-admin-key').hexdigest())"
 
 Both read from `/v1/admin/stats` and `/v1/admin/history?days=7`, which you can also call from your own tools.
 
-## 11. Before going to production
+## 12. Before going to production
 
 - [ ] The LLM can only fetch data the current user is allowed to see. The firewall reduces risk; it does not replace authorization.
 - [ ] Uploaded documents and tool results go through `Firewall.check_untrusted()` before they enter the context.

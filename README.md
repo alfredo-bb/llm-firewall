@@ -2,6 +2,12 @@
 
 **Deterministic, pluggable guardrails for LLM applications.** Put it in front of and behind any LLM, pick the packs for your country and sector, write your policy in YAML, and ship.
 
+It speaks the OpenAI Chat Completions API, streaming included, so an existing application adopts it by changing its base URL:
+
+```python
+client = OpenAI(base_url="https://firewall.internal/v1", api_key=FIREWALL_KEY)
+```
+
 ```text
 request -> auth -> [input guard] -> LLM -> [output guard] -> reply
                         |                        |
@@ -70,6 +76,20 @@ curl -s localhost:8000/v1/chat -H 'X-API-Key: local-dev-key' \
 ```
 
 Open `http://localhost:8000/dashboard` and log in with `local-admin-key`.
+
+Or, from any OpenAI SDK:
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://localhost:8000/v1", api_key="local-dev-key")
+stream = client.chat.completions.create(
+    model="any", messages=[{"role": "user", "content": "dame mi contrato"}], stream=True
+)
+for chunk in stream:
+    if chunk.choices:
+        print(chunk.choices[0].delta.content or "", end="")
+```
 
 The bundled `FakeLLM` answers with invented data, so no API key or cost is involved. To put a real model behind the firewall, install the extra with `uv sync --extra openai` and set `FIREWALL_LLM_PROVIDER=openai`, `FIREWALL_OPENAI_API_KEY` and `FIREWALL_OPENAI_MODEL`. `FIREWALL_OPENAI_BASE_URL` points it at Azure OpenAI, Ollama, vLLM or any other OpenAI-compatible server.
 
@@ -165,7 +185,7 @@ Design decisions, trade-offs and **known gaps** are in [docs/architecture.md](do
 - [x] OpenAI and OpenAI-compatible providers
 - [x] Langfuse observability and block-spike alerts
 - [x] Security dashboard: live counters and cost history, admin role
-- [ ] OpenAI-compatible proxy with streaming
+- [x] OpenAI-compatible endpoint, streaming included, with personal data masked chunk by chunk
 - [ ] Tool-call authorization
 - [ ] Injection classifier as an extra signal
 

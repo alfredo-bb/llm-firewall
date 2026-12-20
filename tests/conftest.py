@@ -1,5 +1,5 @@
 import hashlib
-from collections.abc import Callable
+from collections.abc import AsyncIterator, Callable
 from typing import Any
 
 import pytest
@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from llm_firewall.api.app import create_app
 from llm_firewall.config import FirewallConfig, Settings
-from llm_firewall.core.models import Completion, SecurityEvent
+from llm_firewall.core.models import Completion, LLMRequest, SecurityEvent
 
 API_KEY = "test-key"
 
@@ -18,12 +18,23 @@ class SpyLLM:
     def __init__(self, reply: str = "ok", error: Exception | None = None) -> None:
         self.reply, self.error = reply, error
         self.calls: list[str] = []
+        self.requests: list[LLMRequest] = []
 
-    async def complete(self, message: str) -> Completion:
-        self.calls.append(message)
+    async def complete(self, request: LLMRequest) -> Completion:
+        self.calls.append(request.messages[-1].content or "")
+        self.requests.append(request)
         if self.error:
             raise self.error
         return Completion(self.reply, "spy-model", input_tokens=10, output_tokens=5)
+
+    async def stream(self, request: LLMRequest) -> AsyncIterator[Completion]:
+        self.calls.append(request.messages[-1].content or "")
+        self.requests.append(request)
+        if self.error:
+            raise self.error
+        for start in range(0, len(self.reply), 4):
+            yield Completion(self.reply[start : start + 4])
+        yield Completion("", "spy-model", 10, 5, finish_reason="stop")
 
 
 class SpySink:

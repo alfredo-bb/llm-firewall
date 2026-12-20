@@ -75,6 +75,32 @@ async def test_leaves_business_data_alone(text: str) -> None:
     assert await mask(text) == text
 
 
+@pytest.mark.parametrize("separator", [" ", "\n", "\r\n", "\t", " - "])
+async def test_iban_at_the_end_of_a_line_is_found(separator: str) -> None:
+    """Found by the streaming stress test: a line break after an IBAN hid it."""
+    text = f"DE36000000000000000000{separator}ab"
+    assert await mask(text) == f"[IBAN]{separator}ab"
+
+
+async def test_a_trimmed_candidate_does_not_hide_the_next_value() -> None:
+    """Found by the streaming stress test: the first IBAN's candidate ran into the second one,
+    and the search resumed after the whole candidate, skipping the second IBAN."""
+    text = "DE36000000000000000000\nNL54 AAAA 0000 0000 00\nfin"
+    assert await mask(text) == "[IBAN]\n[IBAN]\nfin"
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("5100 0000 0000 0008 01.000.000-Y", "[CREDIT_CARD] [ES_DNI]"),
+        ("+442000000000 5100 0000 0000 0008", "[PHONE] [CREDIT_CARD]"),
+    ],
+)
+async def test_a_value_followed_by_digits_is_still_found(text: str, expected: str) -> None:
+    """Found by the streaming stress test, like the IBAN cases above."""
+    assert await mask(text) == expected
+
+
 async def test_iban_followed_by_words_is_trimmed() -> None:
     text = "Pay to DE89370400440532013000 when ready"
     assert await mask(text) == "Pay to [IBAN] when ready"

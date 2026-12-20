@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     admin_key_hashes: dict[str, Sha256Hex] = Field(default_factory=dict)
     config_path: Path = Path("firewall.yaml")
     llm_timeout_s: float = Field(default=30.0, gt=0)
+    # Streaming: characters held back so that personal data split across chunks is seen whole.
+    # Must exceed the longest entity you need to catch. More means safer and later.
+    stream_holdback_chars: int = Field(default=512, ge=64)
 
     # Which LLM sits behind the firewall. "fake" needs no key and costs nothing.
     llm_provider: Literal["fake", "openai"] = "fake"

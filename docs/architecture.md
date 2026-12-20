@@ -86,6 +86,18 @@ The LLM port returns a `Completion` with the model and tokens, not just text, an
 
 Clients and admins have separate keys, and one key cannot hold both roles. Unknown keys get 401 and valid keys in the wrong place get 403, which tells an operator at a glance whether a key is wrong or merely misused. The dashboard page itself holds no data and needs no key; everything it shows comes from `/v1/admin/*`. It is served with a Content-Security-Policy that only allows files and API calls from the same server, and its script inserts data with `textContent`, never as HTML.
 
+### 14. Streaming: hold back a window, never split a word
+
+Masking a stream chunk by chunk would let `"DNI 1234"` and `"5678Z"` through in two harmless-looking pieces. `core/streaming.py` keeps the last `holdback` characters and only releases text that no future chunk can turn into personal data: an entity shorter than the window is always complete before any of it is sent. The cut never falls inside a finding, nor inside a word. The second rule covers values longer than any window: tokens and keys have no spaces, so they wait whole for the space that ends them.
+
+The price is latency, paid once at the start of each reply and bounded by the window. A blocked entity stops the stream before it is sent, and stops pulling from the provider.
+
+Hypothesis drives this: a property test cuts replies with values from every pack at random points, with random separators, and checks that nothing gets out. It found the word rule, and three bugs in the detectors themselves that also affected non-streamed replies: an IBAN followed by a line break, a trimmed candidate hiding the value after it, and a card followed by digits.
+
+### 15. One pipeline, two shapes
+
+`run_chat` and `stream_chat` share the same guards and record the same event. Per-request state lives in a `_Trace` object created for each request, never on the shared `Firewall`. Upstream failures before the first byte become HTTP status codes; after it, they can only be events inside the stream, so the endpoint pulls the first item before sending its headers. Streams from the provider are closed with `contextlib.aclosing`: leaving an `async for` early does not close an async generator, and the provider's connection would otherwise stay open until garbage collection. A test caught this.
+
 ## Known gaps
 
 Some of these are written as `xfail` tests, which start failing the day the gap is closed.
@@ -98,7 +110,9 @@ Some of these are written as `xfail` tests, which start failing the day the gap 
 - **Bare US numbers**: SSNs and phone numbers without separators are not detected, because nine or ten bare digits are too common in business text.
 - **Custom regexes** come from configuration and are trusted. A pathological one can be slow; the benchmark's latency gate only covers built-in packs.
 - **Tracebacks**: an exception message can contain a fragment of the text being processed, and uvicorn logs it.
-- **No streaming**: the output guard needs the whole reply.
+- **Streaming latency**: text is held back by up to `FIREWALL_STREAM_HOLDBACK_CHARS` characters. A value that contains spaces and is longer than the window could be split; no built-in entity comes close at 512.
+- **Tool call arguments are not masked**: the application needs them intact to run the tool. Check them with tool-call authorization instead.
+- **Text only**: images and audio are refused by the OpenAI-compatible endpoint.
 - **No rate limiting.** The block-spike alert reports abuse; it does not stop it.
 - **Live dashboard counters are per process** and reset on restart; History, from Langfuse, has neither limit.
 - **Alert state is per process.** With several workers or replicas, each counts on its own; a shared store such as Redis would be needed for exact counts.

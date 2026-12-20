@@ -3,13 +3,25 @@
 Any object with the right methods fits; it does not have to inherit from anything here.
 """
 
+from collections.abc import AsyncIterator
 from typing import Protocol
 
-from llm_firewall.core.models import Completion, InputVerdict, OutputVerdict, SecurityEvent, Source
+from llm_firewall.core.models import (
+    Completion,
+    InputVerdict,
+    LLMRequest,
+    OutputVerdict,
+    SecurityEvent,
+    Source,
+)
 
 
 class LLMProvider(Protocol):
-    async def complete(self, message: str) -> Completion: ...
+    async def complete(self, request: LLMRequest) -> Completion: ...
+
+    # Implemented as an `async def` with `yield`: text deltas, then one final Completion
+    # without text that carries tool calls, finish reason and usage.
+    def stream(self, request: LLMRequest) -> AsyncIterator[Completion]: ...
 
 
 class InputGuard(Protocol):

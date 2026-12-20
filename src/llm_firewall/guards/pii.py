@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from llm_firewall.core.models import EntityName, Finding, OutputVerdict, PiiAction
+from llm_firewall.core.redaction import mask_text
 
 Validator = Callable[[str], bool]
 Normalizer = Callable[[str], str]
@@ -48,11 +49,19 @@ class PatternDetector:
     trim_to_valid: bool = False
 
     def detect(self, text: str) -> Iterator[Finding]:
-        for match in self.pattern.finditer(text):
+        # Not `finditer`: it resumes after the whole match. A candidate that was trimmed to its
+        # valid part, or rejected, may have swallowed the start of the next value, e.g. an
+        # IBAN running into the IBAN on the next line. So the search resumes right after what
+        # was kept, or one character after a rejected start.
+        position = 0
+        while (match := self.pattern.search(text, position)) is not None:
             end = self._valid_end(match.group())
-            if end is not None:
-                checked = self.validator is not None
-                yield Finding(self.entity, match.start(), match.start() + end, checked)
+            if end is None:
+                position = match.start() + 1
+                continue
+            checked = self.validator is not None
+            yield Finding(self.entity, match.start(), match.start() + end, checked)
+            position = match.start() + end
 
     def _valid_end(self, candidate: str) -> int | None:
         """Length of the valid part of `candidate`, or None if there is none."""
@@ -60,9 +69,11 @@ class PatternDetector:
             return len(candidate)
         if not self.trim_to_valid:
             return None
-        cuts = [i for i, char in enumerate(candidate) if char in " \t-"]
+        # Any whitespace, not just spaces: "\s" in the patterns also matches line breaks, and an
+        # IBAN at the end of a line used to swallow the next line and fail its checksum.
+        cuts = [i for i, char in enumerate(candidate) if char.isspace() or char == "-"]
         for cut in reversed(cuts):
-            prefix = candidate[:cut].rstrip(" \t-")
+            prefix = candidate[:cut].rstrip().rstrip("-").rstrip()
             if prefix and self.validator(self.normalize(prefix)):
                 return len(prefix)
         return None
@@ -98,11 +109,7 @@ class PiiGuard:
         if any(self._action(f.entity) is PiiAction.BLOCK for f in findings):
             return OutputVerdict(text=None, findings=tuple(findings))
 
-        # Right to left: replacing changes the length of the text, so going the other way
-        # would shift the offsets of every finding still to be replaced.
-        for finding in reversed(findings):
-            text = f"{text[: finding.start]}[{finding.entity}]{text[finding.end :]}"
-        return OutputVerdict(text=text, findings=tuple(findings))
+        return OutputVerdict(text=mask_text(text, findings), findings=tuple(findings))
 
     def _action(self, entity: EntityName) -> PiiAction:
         return self._policy.get(entity, self._default_action)

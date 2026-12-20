@@ -13,12 +13,22 @@ from collections.abc import Mapping
 from typing import Annotated
 
 from fastapi import Depends, HTTPException, Request, status
-from fastapi.security import APIKeyHeader
+from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer
 
 from llm_firewall.config import Settings
 
 # auto_error=False: we raise our own error, so every client error has the same shape.
 _header = APIKeyHeader(name="X-API-Key", auto_error=False)
+# The OpenAI SDKs send their key as "Authorization: Bearer <key>". Accepting it is what lets an
+# application switch to the firewall by changing nothing but its base URL.
+_bearer = HTTPBearer(auto_error=False)
+
+
+def _api_key(
+    header: Annotated[str | None, Depends(_header)],
+    bearer: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer)],
+) -> str | None:
+    return header or (bearer.credentials if bearer else None)
 
 
 def _owner(api_key: str | None, hashes: Mapping[str, str]) -> str | None:
@@ -37,7 +47,7 @@ def _settings(request: Request) -> Settings:
     return settings
 
 
-def require_client(request: Request, api_key: Annotated[str | None, Depends(_header)]) -> str:
+def require_client(request: Request, api_key: Annotated[str | None, Depends(_api_key)]) -> str:
     """Return the id of the calling client, or fail with 401."""
     client = _owner(api_key, _settings(request).api_key_hashes)
     if client is None:
@@ -45,7 +55,7 @@ def require_client(request: Request, api_key: Annotated[str | None, Depends(_hea
     return client
 
 
-def require_admin(request: Request, api_key: Annotated[str | None, Depends(_header)]) -> str:
+def require_admin(request: Request, api_key: Annotated[str | None, Depends(_api_key)]) -> str:
     """Return the admin's name, 403 for a valid client key, 401 for anything else."""
     settings = _settings(request)
     admin = _owner(api_key, settings.admin_key_hashes)

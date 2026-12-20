@@ -37,6 +37,7 @@ DETECTORS = (
         "PHONE",
         ci(r"(?<![A-Z0-9+])\+\d{1,3}(?:[\s.()-]{0,2}\d){6,13}" + END),
         _is_international_phone,
+        trim_to_valid=True,  # it can run into the digits of whatever follows it
     ),
     # Only the groupings cards are printed with. Free separators would match the digits of UUIDs
     # and other references, and one random number in ten passes the Luhn check.
@@ -45,6 +46,9 @@ DETECTORS = (
         "CREDIT_CARD",
         ci(START + r"[2-6]\d{3}([\s-])\d{4}\1\d{4}\1\d{4}(?:\1\d{1,3})?" + END),
         _is_card,
+        # The optional last group can take the first digits of the next value
+        # ("5100 0000 0000 0008 01.000.000-Y"): trimming gets the card back.
+        trim_to_valid=True,
     ),
     PatternDetector("CREDIT_CARD", ci(START + r"3[47]\d{2}([\s-])\d{6}\1\d{5}" + END), _is_card),
     # Any country. The checksum is required because the shape alone is too broad.

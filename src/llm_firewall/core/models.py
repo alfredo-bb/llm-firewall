@@ -1,7 +1,9 @@
 """Domain types. No FastAPI, no Langfuse, no LLM SDK: only the language of the problem."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from enum import StrEnum
+from typing import Any, Literal
 
 
 class Source(StrEnum):
@@ -42,14 +44,57 @@ class Finding:
     checked: bool = False
 
 
+Role = Literal["system", "user", "assistant", "tool"]
+
+
+@dataclass(frozen=True, slots=True)
+class ToolCall:
+    """The LLM asking the application to run a function. The firewall never runs it."""
+
+    id: str
+    name: str
+    arguments: str  # JSON text, exactly as the model wrote it
+
+
+@dataclass(frozen=True, slots=True)
+class ChatMessage:
+    role: Role
+    content: str | None = None
+    tool_calls: tuple[ToolCall, ...] = ()  # on assistant messages
+    tool_call_id: str | None = None  # on tool messages: which call this is the result of
+
+
+@dataclass(frozen=True, slots=True)
+class LLMRequest:
+    """A whole conversation, plus the tools the LLM may ask for.
+
+    Tool definitions are passed through untouched: the firewall reads tool *calls*, not the
+    JSON schemas that describe them.
+    """
+
+    messages: tuple[ChatMessage, ...]
+    tools: tuple[Mapping[str, Any], ...] = ()
+    tool_choice: Any = None
+
+    @classmethod
+    def from_text(cls, message: str) -> "LLMRequest":
+        return cls((ChatMessage("user", message),))
+
+
 @dataclass(frozen=True, slots=True)
 class Completion:
-    """What the LLM answered, and what it cost in tokens. Tokens are what turns into money."""
+    """What the LLM answered, and what it cost in tokens. Tokens are what turns into money.
+
+    While streaming, providers yield several of these: text deltas first, then one last
+    completion with no text that carries the tool calls, the finish reason and the usage.
+    """
 
     text: str
     model: str | None = None
     input_tokens: int = 0
     output_tokens: int = 0
+    tool_calls: tuple[ToolCall, ...] = ()
+    finish_reason: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -73,6 +118,30 @@ class OutputVerdict:
 class FirewallResult:
     outcome: Outcome
     reply: str | None = None
+    tool_calls: tuple[ToolCall, ...] = ()
+    finish_reason: str = "stop"
+
+
+@dataclass(frozen=True, slots=True)
+class StreamDelta:
+    """A piece of the reply that is safe to send: already inspected and masked."""
+
+    text: str
+
+
+@dataclass(frozen=True, slots=True)
+class StreamEnd:
+    """Always the last item of a stream."""
+
+    outcome: Outcome
+    finish_reason: str
+    tool_calls: tuple[ToolCall, ...] = ()
+    model: str | None = None
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+
+StreamItem = StreamDelta | StreamEnd
 
 
 @dataclass(frozen=True, slots=True)

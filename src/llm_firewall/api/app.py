@@ -12,7 +12,7 @@ from llm_firewall.adapters.fake_llm import FakeLLM
 from llm_firewall.adapters.logging_sink import LoggingSink
 from llm_firewall.adapters.sinks import BlockSpikeAlert, MultiSink
 from llm_firewall.adapters.stats import LiveStats
-from llm_firewall.api import admin, dashboard_routes, errors
+from llm_firewall.api import admin, dashboard_routes, errors, openai_proxy
 from llm_firewall.api.auth import ClientId
 from llm_firewall.api.middleware import RequestIdMiddleware
 from llm_firewall.api.schemas import ChatRequest, ChatResponse
@@ -71,9 +71,11 @@ def create_app(
         output_guard=output_guard,
         sink=sink,
         llm_timeout_s=settings.llm_timeout_s,
+        stream_holdback_chars=settings.stream_holdback_chars,
     )
     app.add_middleware(RequestIdMiddleware)
     errors.install(app)
+    app.include_router(openai_proxy.router)
     app.include_router(admin.router)
     app.include_router(dashboard_routes.router)
 
