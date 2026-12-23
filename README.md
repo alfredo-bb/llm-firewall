@@ -1,18 +1,42 @@
-# llm-firewall
+<div align="center">
 
-**Deterministic, pluggable guardrails for LLM applications.** Put it in front of and behind any LLM, pick the packs for your country and sector, write your policy in YAML, and ship.
+# 🛡️ llm-firewall
 
-It speaks the OpenAI Chat Completions API, streaming included, so an existing application adopts it by changing its base URL:
+**Deterministic, pluggable guardrails for LLM applications.**<br>
+Prompt-injection detection · PII masking · tool-call authorization · observability, behind an OpenAI-compatible proxy.
+
+[![CI](https://github.com/alfredo-bb/llm-firewall/actions/workflows/ci.yml/badge.svg)](https://github.com/alfredo-bb/llm-firewall/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![OpenAI compatible](https://img.shields.io/badge/OpenAI-compatible-412991?logo=openai&logoColor=white)
+![Langfuse](https://img.shields.io/badge/Langfuse-observability-0A0A0A)
+![mypy](https://img.shields.io/badge/mypy-strict-2A6DB2)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+![Live view of the security dashboard](docs/img/dashboard-live.png)
+
+</div>
+
+Put it in front of and behind any LLM, pick the packs for your country and sector, write your policy in YAML, and ship. It speaks the OpenAI Chat Completions API, streaming included, so an existing application adopts it by changing its base URL:
 
 ```python
 client = OpenAI(base_url="https://firewall.internal/v1", api_key=FIREWALL_KEY)
 ```
 
-```text
-request -> auth -> [input guard] -> LLM -> [output guard] -> reply
-                        |                        |
-                        +--- security event -----+
+```mermaid
+flowchart LR
+    U([User / app]) --> A[Auth]
+    A --> I{Input guard<br/>prompt injection}
+    I -- blocked --> E[(Security event<br/>logs · Langfuse)]
+    I -- ok --> L[LLM]
+    L --> T{Tool-call<br/>authorization}
+    T -- denied --> E
+    T --> O{Output guard<br/>PII · secrets}
+    O -- mask / block --> E
+    O --> R([Reply, streamed])
 ```
+
+## Features
 
 - **Input guard**: catches prompt injection and jailbreak patterns, in English and Spanish, from users and from documents or tool results.
 - **Output guard**: finds personal data and secrets in the reply, then masks it, blocks the reply or lets it through, per entity. Streamed replies are masked chunk by chunk.
@@ -22,8 +46,6 @@ request -> auth -> [input guard] -> LLM -> [output guard] -> reply
 ## Dashboard
 
 A built-in security dashboard at `/dashboard`, behind its own admin key. **Live** shows what happened since the service started; **History** reads cost, tokens and outcomes per day, per model and per client from Langfuse. Metadata only: no prompt, reply or personal value ever reaches it.
-
-![Live view of the dashboard](docs/img/dashboard-live.png)
 
 ![History view, with cost per day read from Langfuse](docs/img/dashboard-history.png)
 
@@ -166,6 +188,18 @@ Synthetic data, 752 PII cases and 68 injection cases. Latency per guard call on 
 
 - Latency p50 / p95: 0.012 / 0.020 ms
 <!-- benchmark:end -->
+
+## Tech stack
+
+<p>
+  <img src="https://skillicons.dev/icons?i=python,fastapi,docker,githubactions" alt="Python, FastAPI, Docker, GitHub Actions" />
+</p>
+
+Python 3.12+ · FastAPI · Pydantic · python-stdnum · OpenAI SDK · Langfuse · uv · pytest + Hypothesis · mypy (strict) · ruff · Docker
+
+## Related
+
+Test what gets past these guardrails with [**red-team-agent-for-llm**](https://github.com/alfredo-bb/red-team-agent-for-llm).
 
 ## Development
 
